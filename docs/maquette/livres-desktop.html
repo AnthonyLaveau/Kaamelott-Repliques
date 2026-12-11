@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Livres — Listing Desktop | Kaamelott Réplique</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6E1E1E',
+        'on-primary': '#FCEFD7',
+        'primary-hover': '#601315',
+        'secondary': '#C5A059',
+        'on-secondary': '#2C221E',
+        'gold-dark': '#775A19',
+        'gold-light': '#FFEFD7',
+        'surface': '#E8DCC4',
+        'on-surface': '#2C221E',
+        'surface-container': '#EDE1C9',
+        'on-surface-container': '#2C221E',
+        'surface-container-low': '#FCEFD7',
+        'on-surface-container-low': '#2C221E',
+        'surface-container-high': '#D1C5AE',
+        'on-surface-container-high': '#2C221E',
+        'on-surface-variant': '#4D4634',
+        'outline': '#9A907B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Uncial Antiqua"', 'sans-serif'],
+        'headline': ['"Uncial Antiqua"', 'sans-serif'],
+        'title': ['"Lora"', 'sans-serif'],
+        'body': ['"Lora"', 'sans-serif'],
+        'label': ['"Lora"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;family=Uncial+Antiqua&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header (Same shell as Accueil Desktop) -->
+    <header class="border-b border-secondary bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-sm group">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-primary text-on-primary border border-secondary">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">shield</span>
+          </span>
+          <span class="font-headline text-headline-md text-primary group-hover:text-primary-hover transition-colors duration-state-change" data-design-text-token="headline-md">Kaamelott Réplique</span>
+        </a>
+
+        <nav aria-label="Navigation principale" class="flex items-center gap-gutter-xl">
+          <a href="#personnages" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Par Personnage</a>
+          <a href="#livres" aria-current="page" class="font-label text-label-lg text-primary border-b border-secondary pb-gutter-xs" data-design-text-token="label-lg">Par Livre</a>
+          <a href="#aleatoire" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Aléatoire</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1">
+
+      <!-- Page Header -->
+      <section class="max-w-7xl mx-auto px-gutter-lg py-section border-b border-secondary flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-gold-dark uppercase tracking-widest" data-design-text-token="label-sm">Par Livre</span>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg text-primary text-balance" data-design-text-token="display-lg">Livres</h1>
+            <p class="font-body text-body-lg text-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+              Retrouvez les répliques cultes classées par Livre et par personnage.
+            </p>
+          </div>
+          <p class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+            6 Livres · 459 épisodes
+          </p>
+        </div>
+      </section>
+
+      <!-- 6 Cards per row on Desktop -->
+      <section class="max-w-7xl mx-auto px-gutter-lg py-section">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-lg items-stretch">
+
+          <!-- Livre I -->
+          <a href="#livre-1" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col hover:border-primary transition-colors duration-state-change">
+            <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col items-center justify-between gap-gutter-md text-center">
+              <div class="w-14 h-14 rounded-full border-2 border-secondary bg-surface-container-low flex items-center justify-center">
+                <span class="font-display text-headline-md text-primary" data-design-text-token="headline-md">I</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-primary group-hover:text-primary-hover" data-design-text-token="headline-sm">Livre I</h2>
+                <p class="font-label text-label-sm text-gold-dark" data-design-text-token="label-sm">2005</p>
+              </div>
+              <div class="w-full pt-gutter-xs border-t border-secondary flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">100 épisodes</span>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">142 répliques</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Livre II -->
+          <a href="#livre-2" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col hover:border-primary transition-colors duration-state-change">
+            <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col items-center justify-between gap-gutter-md text-center">
+              <div class="w-14 h-14 rounded-full border-2 border-secondary bg-surface-container-low flex items-center justify-center">
+                <span class="font-display text-headline-md text-primary" data-design-text-token="headline-md">II</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-primary group-hover:text-primary-hover" data-design-text-token="headline-sm">Livre II</h2>
+                <p class="font-label text-label-sm text-gold-dark" data-design-text-token="label-sm">2005</p>
+              </div>
+              <div class="w-full pt-gutter-xs border-t border-secondary flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">100 épisodes</span>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">128 répliques</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Livre III -->
+          <a href="#livre-3" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col hover:border-primary transition-colors duration-state-change">
+            <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col items-center justify-between gap-gutter-md text-center">
+              <div class="w-14 h-14 rounded-full border-2 border-secondary bg-surface-container-low flex items-center justify-center">
+                <span class="font-display text-headline-md text-primary" data-design-text-token="headline-md">III</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-primary group-hover:text-primary-hover" data-design-text-token="headline-sm">Livre III</h2>
+                <p class="font-label text-label-sm text-gold-dark" data-design-text-token="label-sm">2006</p>
+              </div>
+              <div class="w-full pt-gutter-xs border-t border-secondary flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">100 épisodes</span>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">116 répliques</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Livre IV -->
+          <a href="#livre-4" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col hover:border-primary transition-colors duration-state-change">
+            <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col items-center justify-between gap-gutter-md text-center">
+              <div class="w-14 h-14 rounded-full border-2 border-secondary bg-surface-container-low flex items-center justify-center">
+                <span class="font-display text-headline-md text-primary" data-design-text-token="headline-md">IV</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-primary group-hover:text-primary-hover" data-design-text-token="headline-sm">Livre IV</h2>
+                <p class="font-label text-label-sm text-gold-dark" data-design-text-token="label-sm">2006</p>
+              </div>
+              <div class="w-full pt-gutter-xs border-t border-secondary flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">100 épisodes</span>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">109 répliques</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Livre V -->
+          <a href="#livre-5" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col hover:border-primary transition-colors duration-state-change">
+            <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col items-center justify-between gap-gutter-md text-center">
+              <div class="w-14 h-14 rounded-full border-2 border-secondary bg-surface-container-low flex items-center justify-center">
+                <span class="font-display text-headline-md text-primary" data-design-text-token="headline-md">V</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-primary group-hover:text-primary-hover" data-design-text-token="headline-sm">Livre V</h2>
+                <p class="font-label text-label-sm text-gold-dark" data-design-text-token="label-sm">2007</p>
+              </div>
+              <div class="w-full pt-gutter-xs border-t border-secondary flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">50 épisodes</span>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">84 répliques</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Livre VI -->
+          <a href="#livre-6" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col hover:border-primary transition-colors duration-state-change">
+            <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col items-center justify-between gap-gutter-md text-center">
+              <div class="w-14 h-14 rounded-full border-2 border-secondary bg-surface-container-low flex items-center justify-center">
+                <span class="font-display text-headline-md text-primary" data-design-text-token="headline-md">VI</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-primary group-hover:text-primary-hover" data-design-text-token="headline-sm">Livre VI</h2>
+                <p class="font-label text-label-sm text-gold-dark" data-design-text-token="label-sm">2009</p>
+              </div>
+              <div class="w-full pt-gutter-xs border-t border-secondary flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">9 épisodes</span>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">46 répliques</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Same shell as Accueil Desktop) -->
+    <footer class="border-t border-secondary bg-surface-container">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          © Kaamelott Réplique — Archive de la Table Ronde
+        </p>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#mentions" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-sm">Mentions légales</a>
+          <a href="#confidentialite" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-sm">Confidentialité</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

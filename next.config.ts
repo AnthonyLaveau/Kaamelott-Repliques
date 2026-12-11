@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: { remotePatterns: [new URL("https://kaamelott.chaudie.re/api/personnage/*/pic")] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -15,3 +15,4 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
