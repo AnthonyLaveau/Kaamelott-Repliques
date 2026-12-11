@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div>
-      <h2>Cette page n'existe pas</h2>
+      <h2>Cette page n’existe pas</h2>
       <p>La ressource demandée est introuvable</p>
       <img
         src="/404.jpg"
@@ -11,7 +11,7 @@ export default function NotFound() {
         // width={400}
         // height={300}
       />
-      <Link href="/">Retour à l'accueil</Link>
+      <Link href="/">Retour à l’accueil</Link>
     </div>
   );
 }

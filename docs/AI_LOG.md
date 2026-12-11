@@ -78,7 +78,7 @@ Toute la carte est un lien vers `/personnage/<slug>`. Elle s’adapte à la larg
 
 La spécification reprend le [cahier des charges](cahier-des-charges.md) et les maquettes du listing. Elle sert de référence pour l’intégration de la page.
 
-**Objectif.** Permettre au visiteur de parcourir la liste des personnages pour lesquels l’API fournit des répliques et d’ouvrir leur fiche. La route `/personnage` affiche les noms dans l’ordre alphabétique français, avec une seule carte par personnage. Le listing réutilise la carte de l’entrée 3, avec son portrait, son nom, son compteur de répliques et son lien vers `/personnage/<slug>`.
+**Objectif.** Permettre au visiteur de parcourir la liste des personnages pour lesquels l’API fournit des répliques et d’ouvrir leur fiche. La route `/personnage` affiche les noms dans l’ordre alphabétique français, avec une seule carte par personnage. Le composant `PersonnageList` réutilise la carte de l’entrée 3, avec son portrait, son nom, son compteur de répliques et son lien vers `/personnage/<slug>`.
 
 **Comportement responsive**
 

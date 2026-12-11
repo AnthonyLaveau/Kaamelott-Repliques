@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Livre I — Détail Desktop | Kaamelott Réplique</title>
+  <title>Livres — Listing Mobile | Kaamelott Réplique</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -88,220 +88,165 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
-    <!-- Header (Same shell as Accueil Desktop) -->
+    <!-- Mobile Header (Same shell as Accueil Mobile) -->
     <header class="border-b border-secondary bg-surface">
-      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
-        <a href="#top" class="flex items-center gap-gutter-sm group">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-primary text-on-primary border border-secondary">
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">shield</span>
+      <div class="px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <a href="#top" class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary text-on-primary border border-secondary shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">shield</span>
           </span>
-          <span class="font-headline text-headline-md text-primary group-hover:text-primary-hover transition-colors duration-state-change" data-design-text-token="headline-md">Kaamelott Réplique</span>
+          <span class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Kaamelott Réplique</span>
         </a>
 
-        <nav aria-label="Navigation principale" class="flex items-center gap-gutter-xl">
-          <a href="#personnages" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Par Personnage</a>
-          <a href="#livres" class="font-label text-label-lg text-primary border-b border-secondary pb-gutter-xs" data-design-text-token="label-lg">Par Livre</a>
-          <a href="#aleatoire" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Aléatoire</a>
-        </nav>
+        <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-low text-primary border border-secondary rounded-sm font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu</span>
+          <span data-design-text-token="label-sm">Menu</span>
+        </button>
       </div>
+
+      <nav id="mobile-nav" aria-label="Navigation mobile" class="hidden border-t border-surface-container-high bg-surface-container px-gutter-md py-gutter-sm flex-col gap-gutter-sm">
+        <a href="#personnages" class="font-label text-label-lg text-on-surface py-gutter-xs" data-design-text-token="label-lg">Par Personnage</a>
+        <a href="#livres" aria-current="page" class="font-label text-label-lg text-primary py-gutter-xs" data-design-text-token="label-lg">Par Livre</a>
+        <a href="#aleatoire" class="font-label text-label-lg text-on-surface py-gutter-xs" data-design-text-token="label-lg">Aléatoire</a>
+      </nav>
     </header>
 
     <!-- Main Content -->
     <main id="top" class="flex-1">
 
-      <!-- Livre Header Banner -->
-      <section class="max-w-7xl mx-auto px-gutter-lg py-section border-b border-secondary">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
-          <div class="flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-sm text-gold-dark uppercase tracking-widest" data-design-text-token="label-sm">Les Répliques du Livre</span>
-            <h1 class="font-display text-display-lg text-primary" data-design-text-token="display-lg">Livre I</h1>
-            <p class="font-body text-body-lg text-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
-              Retrouvez les répliques cultes du premier Livre, regroupées par personnage dans leurs écrins de parchemin.
-            </p>
-            <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
-              3 personnages · 6 répliques
-            </p>
-          </div>
-
-          <a href="#livres" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-surface-container-low text-primary border border-primary rounded-sm font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change self-start md:self-auto">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
-            <span data-design-text-token="label-lg">Tous les Livres</span>
-          </a>
-        </div>
+      <!-- Page Header -->
+      <section class="px-gutter-md py-gutter-xl border-b border-secondary flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-gold-dark uppercase tracking-widest" data-design-text-token="label-sm">Par Livre</span>
+        <h1 class="font-display text-display-lg-mobile text-primary text-balance" data-design-text-token="display-lg-mobile">Livres</h1>
+        <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+          Retrouvez les répliques cultes par Livre et par personnage.
+        </p>
+        <p class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+          6 Livres · 459 épisodes
+        </p>
       </section>
 
-      <!-- Section: Par Personnage -->
-      <section class="max-w-7xl mx-auto px-gutter-lg py-section flex flex-col gap-section">
+      <!-- 2 Cards per row on Mobile -->
+      <section class="px-gutter-md py-gutter-xl">
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
 
-        <!-- Arthur Group -->
-        <div class="flex flex-col gap-gutter-lg">
-          <div class="flex items-center gap-gutter-md border-b border-surface-container-high pb-gutter-sm">
-            <div class="w-16 h-16 rounded-full border-2 border-secondary p-0.5 bg-surface-container-low shrink-0">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwkIwsU4aUWCyRWQW5nC4BBUenkX3rLo2k-j5nreGZLj-YLM1beIh8Ue6BQLRul9SQktoxg9Vyz-nQ6VM07bexg9rkiQ5cqD3M6KvroyeZUzkZ4ST3Bl6JCN-IkQducjGy9SrhZsnAF_PjG3PdSAHAySn2ZhTVkqqHtC_f3lcRd2iVBRYBg7dMO7KVslNTo0AwGy5ZdojKjAlD6TymABlVlcYBG1FHfohWuMWTrDTYt8o2DUA" alt="Arthur" class="w-full h-full rounded-full object-cover border border-primary">
-            </div>
-            <div>
-              <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Arthur</h2>
-              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">2 répliques</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
-            <!-- Quote 1 -->
-            <article class="relative h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md flex flex-col">
-              <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 15V1H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1H15V15" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1V15H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M15 1V15H1" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-              <div class="border border-primary rounded-sm p-gutter-md bg-surface flex-1 flex flex-col justify-between gap-gutter-md">
-                <blockquote class="font-body text-body-lg text-on-surface italic text-pretty" data-design-text-token="body-lg">
-                  « Il commence doucement à me faire chier celui-là ! »
-                </blockquote>
-                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-secondary">
-                  <span class="font-label text-label-sm text-gold-dark uppercase tracking-wider" data-design-text-token="label-sm">Épisode : Couteaux et fourchettes</span>
-                  <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">format_quote</span>
-                </div>
+          <!-- Livre I -->
+          <a href="#livre-1" class="h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-xs flex flex-col">
+            <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col items-center justify-between gap-gutter-sm text-center">
+              <div class="w-12 h-12 rounded-full border-2 border-secondary bg-surface-container-low flex items-center justify-center">
+                <span class="font-display text-headline-sm text-primary" data-design-text-token="headline-sm">I</span>
               </div>
-            </article>
-
-            <!-- Quote 2 (Long with toggle) -->
-            <article class="relative h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md flex flex-col">
-              <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 15V1H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1H15V15" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1V15H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M15 1V15H1" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-              <div class="border border-primary rounded-sm p-gutter-md bg-surface flex-1 flex flex-col justify-between gap-gutter-md">
-                <div class="flex flex-col gap-gutter-sm">
-                  <blockquote class="font-body text-body-md text-on-surface italic text-pretty" data-design-text-token="body-md">
-                    « Bon, alors écoutez-moi bien les gars : la prochaine fois que je vous demande de garder la porte nord, vous gardez la porte nord, pas la taverne du coin ! <span class="long-quote-extra hidden">Et si jamais quelqu&#39;un vous propose un coup à boire pendant votre tour de garde, vous dites non, même si c&#39;est le beau-frère du tavernier.</span> »
-                  </blockquote>
-                  <button type="button" class="toggle-quote-btn self-start inline-flex items-center gap-gutter-xs font-label text-label-sm text-primary hover:text-primary-hover" data-expanded="false">
-                    <span data-design-text-token="label-sm">Voir plus</span>
-                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">expand_more</span>
-                  </button>
-                </div>
-                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-secondary">
-                  <span class="font-label text-label-sm text-gold-dark uppercase tracking-wider" data-design-text-token="label-sm">Épisode : La Garde de nuit</span>
-                  <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">format_quote</span>
-                </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Livre I</h2>
+                <p class="font-label text-label-sm text-gold-dark" data-design-text-token="label-sm">2005</p>
               </div>
-            </article>
-          </div>
+              <div class="w-full pt-gutter-xs border-t border-secondary flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">100 épisodes</span>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">142 répliques</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Livre II -->
+          <a href="#livre-2" class="h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-xs flex flex-col">
+            <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col items-center justify-between gap-gutter-sm text-center">
+              <div class="w-12 h-12 rounded-full border-2 border-secondary bg-surface-container-low flex items-center justify-center">
+                <span class="font-display text-headline-sm text-primary" data-design-text-token="headline-sm">II</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Livre II</h2>
+                <p class="font-label text-label-sm text-gold-dark" data-design-text-token="label-sm">2005</p>
+              </div>
+              <div class="w-full pt-gutter-xs border-t border-secondary flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">100 épisodes</span>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">128 répliques</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Livre III -->
+          <a href="#livre-3" class="h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-xs flex flex-col">
+            <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col items-center justify-between gap-gutter-sm text-center">
+              <div class="w-12 h-12 rounded-full border-2 border-secondary bg-surface-container-low flex items-center justify-center">
+                <span class="font-display text-headline-sm text-primary" data-design-text-token="headline-sm">III</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Livre III</h2>
+                <p class="font-label text-label-sm text-gold-dark" data-design-text-token="label-sm">2006</p>
+              </div>
+              <div class="w-full pt-gutter-xs border-t border-secondary flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">100 épisodes</span>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">116 répliques</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Livre IV -->
+          <a href="#livre-4" class="h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-xs flex flex-col">
+            <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col items-center justify-between gap-gutter-sm text-center">
+              <div class="w-12 h-12 rounded-full border-2 border-secondary bg-surface-container-low flex items-center justify-center">
+                <span class="font-display text-headline-sm text-primary" data-design-text-token="headline-sm">IV</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Livre IV</h2>
+                <p class="font-label text-label-sm text-gold-dark" data-design-text-token="label-sm">2006</p>
+              </div>
+              <div class="w-full pt-gutter-xs border-t border-secondary flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">100 épisodes</span>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">109 répliques</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Livre V -->
+          <a href="#livre-5" class="h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-xs flex flex-col">
+            <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col items-center justify-between gap-gutter-sm text-center">
+              <div class="w-12 h-12 rounded-full border-2 border-secondary bg-surface-container-low flex items-center justify-center">
+                <span class="font-display text-headline-sm text-primary" data-design-text-token="headline-sm">V</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Livre V</h2>
+                <p class="font-label text-label-sm text-gold-dark" data-design-text-token="label-sm">2007</p>
+              </div>
+              <div class="w-full pt-gutter-xs border-t border-secondary flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">50 épisodes</span>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">84 répliques</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Livre VI -->
+          <a href="#livre-6" class="h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-xs flex flex-col">
+            <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col items-center justify-between gap-gutter-sm text-center">
+              <div class="w-12 h-12 rounded-full border-2 border-secondary bg-surface-container-low flex items-center justify-center">
+                <span class="font-display text-headline-sm text-primary" data-design-text-token="headline-sm">VI</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Livre VI</h2>
+                <p class="font-label text-label-sm text-gold-dark" data-design-text-token="label-sm">2009</p>
+              </div>
+              <div class="w-full pt-gutter-xs border-t border-secondary flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">9 épisodes</span>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">46 répliques</span>
+              </div>
+            </div>
+          </a>
+
         </div>
-
-        <!-- Karadoc Group -->
-        <div class="flex flex-col gap-gutter-lg">
-          <div class="flex items-center gap-gutter-md border-b border-surface-container-high pb-gutter-sm">
-            <div class="w-16 h-16 rounded-full border-2 border-secondary p-0.5 bg-surface-container-low shrink-0">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUAHDF2utiKxsiqy4o4lpzIOnMSae5oklW4d6QhobuBe9V1Wu3BLzTyQG5pwWAKTV-Pa3_GmAB2AXTTbnvmtWkDv5uJnaRaIMH8ObG1AZ_sSw94u_9ia3_Estkak6OEjLR8DF2nMKcsjHuzNTyBJQwX70-kpdKBWaemTLWUN0dz3-PV6NcyJZN-dbnbsPOnTaxMDUsnXlZ1DtU6zovL1pP-hpjDdeNx0BXSfS8V857XuGXQJLR" alt="Karadoc" class="w-full h-full rounded-full object-cover border border-primary">
-            </div>
-            <div>
-              <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Karadoc</h2>
-              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">2 répliques</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
-            <!-- Quote 1 -->
-            <article class="relative h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md flex flex-col">
-              <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 15V1H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1H15V15" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1V15H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M15 1V15H1" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-              <div class="border border-primary rounded-sm p-gutter-md bg-surface flex-1 flex flex-col justify-between gap-gutter-md">
-                <blockquote class="font-body text-body-md text-on-surface italic text-pretty" data-design-text-token="body-md">
-                  « Ce pain-là, il est cuit trop vite dans un four trop chaud : la moule n&#39;a pas le temps de se faire et il y a trop d&#39;air dans la mie. [...] C&#39;est de la merde. »
-                </blockquote>
-                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-secondary">
-                  <span class="font-label text-label-sm text-gold-dark uppercase tracking-wider" data-design-text-token="label-sm">Épisode : Le Pain</span>
-                  <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">format_quote</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Quote 2 -->
-            <article class="relative h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md flex flex-col">
-              <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 15V1H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1H15V15" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1V15H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M15 1V15H1" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-              <div class="border border-primary rounded-sm p-gutter-md bg-surface flex-1 flex flex-col justify-between gap-gutter-md">
-                <blockquote class="font-body text-body-lg text-on-surface italic text-pretty" data-design-text-token="body-lg">
-                  « L&#39;agneau était daubé du cul ! »
-                </blockquote>
-                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-secondary">
-                  <span class="font-label text-label-sm text-gold-dark uppercase tracking-wider" data-design-text-token="label-sm">Épisode : La Quête des deux renards</span>
-                  <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">format_quote</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Perceval Group -->
-        <div class="flex flex-col gap-gutter-lg">
-          <div class="flex items-center gap-gutter-md border-b border-surface-container-high pb-gutter-sm">
-            <div class="w-16 h-16 rounded-full border-2 border-secondary p-0.5 bg-surface-container-low shrink-0">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzL_DsrBMTS8PCThqM48R6x1yXsEEUQcQnogAIz88lREzTkhVL7G9pVVJE-inXRpStP11HHUnowQtXziDr7vg3sT8-6Qc9a48tKANGw0kaKbHrqAvMG6fot6sQoIibAuttTWLEDTUjBjJXpZ6j3FXZmicExwqEwghtGj1HJ9iiNBcHci5ZMgw1Pvx-qj47LnLgwyf2WE35Gp-wqysw7P-RUi2DCfFXETJRKCIjJvNq0IxbwF9G" alt="Perceval" class="w-full h-full rounded-full object-cover border border-primary">
-            </div>
-            <div>
-              <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Perceval</h2>
-              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">2 répliques</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
-            <!-- Quote 1 -->
-            <article class="relative h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md flex flex-col">
-              <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 15V1H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1H15V15" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1V15H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M15 1V15H1" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-              <div class="border border-primary rounded-sm p-gutter-md bg-surface flex-1 flex flex-col justify-between gap-gutter-md">
-                <blockquote class="font-body text-body-lg text-on-surface italic text-pretty" data-design-text-token="body-lg">
-                  « C&#39;est pas faux. »
-                </blockquote>
-                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-secondary">
-                  <span class="font-label text-label-sm text-gold-dark uppercase tracking-wider" data-design-text-token="label-sm">Épisode : La Botte secrète</span>
-                  <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">format_quote</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Quote 2 -->
-            <article class="relative h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md flex flex-col">
-              <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 15V1H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1H15V15" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1V15H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-              <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M15 1V15H1" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-              <div class="border border-primary rounded-sm p-gutter-md bg-surface flex-1 flex flex-col justify-between gap-gutter-md">
-                <blockquote class="font-body text-body-md text-on-surface italic text-pretty" data-design-text-token="body-md">
-                  « Faut arrêter ces conneries de nord et de sud ! Une fois pour toutes, le nord, suivant comment on est tourné, ça change tout ! »
-                </blockquote>
-                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-secondary">
-                  <span class="font-label text-label-sm text-gold-dark uppercase tracking-wider" data-design-text-token="label-sm">Épisode : Ambidextrie</span>
-                  <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">format_quote</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
       </section>
 
     </main>
 
-    <!-- Footer (Same shell as Accueil Desktop) -->
-    <footer class="border-t border-secondary bg-surface-container">
-      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
-        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
-          © Kaamelott Réplique — Archive de la Table Ronde
-        </p>
-        <div class="flex items-center gap-gutter-lg">
-          <a href="#mentions" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-sm">Mentions légales</a>
-          <a href="#confidentialite" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-sm">Confidentialité</a>
-        </div>
+    <!-- Footer (Same shell as Accueil Mobile) -->
+    <footer class="border-t border-secondary bg-surface-container px-gutter-md py-gutter-lg flex flex-col gap-gutter-xs text-center">
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+        © Kaamelott Réplique — Archive de la Table Ronde
+      </p>
+      <div class="flex items-center justify-center gap-gutter-md">
+        <a href="#mentions" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mentions légales</a>
+        <a href="#confidentialite" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Confidentialité</a>
       </div>
     </footer>
 
@@ -309,20 +254,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      document.querySelectorAll(".toggle-quote-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const card = btn.closest("article");
-          const extra = card ? card.querySelector(".long-quote-extra") : null;
-          if (!extra) return;
-          const expanded = btn.getAttribute("data-expanded") === "true";
-          extra.classList.toggle("hidden", expanded);
-          btn.setAttribute("data-expanded", String(!expanded));
-          const label = btn.querySelector("span[data-design-text-token]");
-          const icon = btn.querySelector(".material-symbols-outlined");
-          if (label) label.textContent = expanded ? "Voir plus" : "Voir moins";
-          if (icon) icon.textContent = expanded ? "expand_more" : "expand_less";
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const nav = document.getElementById("mobile-nav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          const isHidden = nav.classList.contains("hidden");
+          nav.classList.toggle("hidden", !isHidden);
+          nav.classList.toggle("flex", isHidden);
+          menuBtn.setAttribute("aria-expanded", String(isHidden));
         });
-      });
+      }
     })();
   </script>
 

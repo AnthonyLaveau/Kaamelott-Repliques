@@ -1,7 +1,8 @@
 import { cacheLife } from "next/cache";
 
-const livresRomains = ["I", "II", "III", "IV", "V", "VI"];
-const titresLivres = livresRomains.map((numero) => `Livre ${numero}`);
+import { livres, lireLivre } from "./livres";
+
+export { titreLivre } from "./livres";
 
 export type Replique = {
   texte: string;
@@ -18,16 +19,42 @@ function texteRenseigne(valeur: unknown): string | null {
   return typeof valeur === "string" ? valeur.trim() || null : null;
 }
 
-function lireLivre(saison: unknown): number | null {
-  const libelle = texteRenseigne(saison)?.replace(/^livre\s+/i, "").toUpperCase();
-  const indice = livresRomains.findIndex((romain, index) =>
-    libelle === romain || libelle === String(index + 1),
-  );
-  return indice === -1 ? null : indice + 1;
+function validerRepliques(data: unknown): Replique[] {
+  if (!estObjet(data) || data.status !== 1 || !Array.isArray(data.citation)) {
+    throw new Error("Réponse de l’API invalide.");
+  }
+
+  const citations: unknown[] = data.citation;
+  return citations.map((item) => {
+    if (!estObjet(item) || typeof item.citation !== "string" || !item.citation.trim()) {
+      throw new Error("Réplique invalide.");
+    }
+
+    const infos = estObjet(item.infos) ? item.infos : null;
+    return {
+      texte: item.citation.trim(),
+      personnage: texteRenseigne(infos?.personnage),
+      episode: texteRenseigne(infos?.episode),
+      livre: lireLivre(infos?.saison),
+    };
+  });
 }
 
-export function titreLivre(livre: number | null): string {
-  return livre === null ? "Livre non renseigné" : titresLivres[livre - 1];
+export async function getTotauxLivres(): Promise<Record<number, number>> {
+  "use cache";
+  cacheLife("hours");
+
+  const response = await fetch("https://kaamelott.chaudie.re/api/all", {
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) throw new Error("Impossible de charger les répliques.");
+
+  const data: unknown = await response.json();
+  const totaux = Object.fromEntries(livres.map(({ numero }) => [numero, 0]));
+  for (const { livre } of validerRepliques(data)) {
+    if (livre !== null) totaux[livre] += 1;
+  }
+  return totaux;
 }
 
 export async function getRepliquesPersonnage(nom: string): Promise<Replique[] | null> {
@@ -43,21 +70,24 @@ export async function getRepliquesPersonnage(nom: string): Promise<Replique[] | 
 
   const data: unknown = await response.json();
   if (estObjet(data) && data.status === 0 && data.code === 404) return null;
-  if (!estObjet(data) || data.status !== 1 || !Array.isArray(data.citation)) {
-    throw new Error("Réponse de l’API invalide.");
-  }
+  return validerRepliques(data);
+}
 
-  return (data.citation as unknown[]).map((item) => {
-    if (!estObjet(item) || typeof item.citation !== "string" || !item.citation.trim()) {
-      throw new Error("Réplique invalide.");
+export async function getRepliquesLivre(numero: number): Promise<Replique[]> {
+  "use cache";
+  cacheLife("hours");
+
+  const response = await fetch(`https://kaamelott.chaudie.re/api/all/livre/${numero}`, {
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) throw new Error("Impossible de charger les répliques du livre.");
+
+  const data: unknown = await response.json();
+  return validerRepliques(data).map((replique) => {
+    if (replique.livre !== null && replique.livre !== numero) {
+      throw new Error("La réponse contient une réplique d’un autre livre.");
     }
 
-    const infos = estObjet(item.infos) ? item.infos : null;
-    return {
-      texte: item.citation.trim(),
-      personnage: texteRenseigne(infos?.personnage),
-      episode: texteRenseigne(infos?.episode),
-      livre: lireLivre(infos?.saison),
-    };
+    return { ...replique, livre: numero };
   });
 }

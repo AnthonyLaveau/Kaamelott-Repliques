@@ -76,6 +76,8 @@ Les douze maquettes HTML définissent la composition des écrans sur mobile, tab
 
 Pour la V1, appliquer les maquettes selon le périmètre fonctionnel ci-dessus. La liste des livres reprend les cartes de la section « Les Six Livres » de l’accueil.
 
+Le composant `PersonnageList` affiche la liste des personnages et l’aperçu sur l’accueil. Il utilise `PersonnageCard` pour chaque carte.
+
 Le composant réutilisable `PersonnageCard` reprend l’encadrement et l’ordre des éléments de la [maquette de la carte personnage](maquette/card%20personnage.html).
 
 ## Charte graphique

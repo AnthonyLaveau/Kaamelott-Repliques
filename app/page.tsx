@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import LivreList from "@/components/LivreList";
 import PersonnageList from "@/components/PersonnageList";
 
 export default function Home() {
@@ -11,6 +12,10 @@ export default function Home() {
       <Suspense fallback={<p role="status">Chargement des personnages…</p>}>
         <PersonnageList limit={12} apercu />
       </Suspense>
+      <section aria-labelledby="six-livres" className="mt-10 border-t border-secondary pt-8">
+        <h2 id="six-livres" className="mb-4 text-2xl md:text-3xl">Les Six Livres</h2>
+        <LivreList />
+      </section>
     </>
   );
 }
