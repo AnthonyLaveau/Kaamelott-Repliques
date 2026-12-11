@@ -132,3 +132,73 @@ La comparaison des trois fichiers HTML, du cahier des charges et du code du list
 - [ ] Parcourir la page avec `Tab` et `Entrée`, vérifier le focus et la lisibilité à 200 % de zoom, puis tester le menu et l’ouverture d’une fiche sur un téléphone.
 - [ ] Simuler une réponse lente, une liste vide et un échec de l’API. Vérifier le bouton de reprise ainsi que la réutilisation de la liste mise en cache.
 - [ ] Exécuter `npm run lint` et `npm run build`, puis relever les scores Lighthouse mobile et EcoIndex sur la version compilée.
+
+## Entrée 5 — Fiche personnage (V1)
+
+### 1. Spécification
+
+La spécification s’appuie sur le [cahier des charges](cahier-des-charges.md), les trois maquettes de la fiche et le [récapitulatif des étapes 1 à 4](recap-etapes-1-a-4.md). La fiche prolonge la navigation depuis `PersonnageList` et les cartes du listing.
+
+**Objectif.** Sur `/personnage/[nom]`, afficher le portrait et le nom du personnage sélectionné, puis toutes ses répliques, regroupées par livre dans l’ordre I à VI. Le bandeau indique le nombre de livres représentés et le nombre total de répliques. Chaque section affiche le titre du livre et son nombre de répliques. Le lien « Tous les personnages » ramène à `/personnage` sur les trois formats.
+
+**Comportement responsive**
+
+| Format                           | Disposition                                                                                                                | Maquette                                                       |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Mobile, moins de 768 px          | Portrait encadré de 80 px à côté du nom et des compteurs. Lien de retour sous le bandeau. Une carte de réplique par ligne. | [Maquette mobile](maquette/personnage-detail-mobile.html)      |
+| Tablette, de 768 à 1 023 px      | Portrait de 96 px à côté des informations, retour à droite du bandeau et deux cartes par ligne.                            | [Maquette tablette](maquette/personnage-detail-tablette.html)  |
+| Ordinateur, à partir de 1 024 px | Bandeau et sections centrés dans une largeur maximale, portrait de 112 px, retour à droite et deux cartes par ligne.       | [Maquette ordinateur](maquette/personnage-detail-desktop.html) |
+
+**Contraintes**
+
+- Utiliser le layout commun et Tailwind CSS v4 en mobile-first. Reproduire les rangées de cartes avec Flexbox et retour à la ligne. Appliquer le fond parchemin, les titres bordeaux en Uncial Antiqua, le texte en Lora et le double encadrement doré et bordeaux des cartes. [Charte graphique](maquette/charte%20grahique.md)
+- Charger côté serveur les répliques du personnage avec `GET /all/personnage/:personnage` et afficher son portrait via `GET /personnage/:personnage/pic`. Reprendre le nom de référence de l’API transmis par la carte du listing et l’encoder pour construire les requêtes. Préserver les espaces, accents et apostrophes. Dimensionner le portrait et réutiliser le principe du visuel neutre prévu dans `PersonnageCard` si l’image est indisponible. [Documentation de l’API Kaamelott, sin0light](https://github.com/sin0light/api-kaamelott/blob/master/README.md)
+- Centraliser le `fetch()`, la validation du JSON reçu comme `unknown` et sa conversion vers le modèle interne `Replique` dans `lib/`. Convertir `infos.saison` en numéro de livre et représenter explicitement les métadonnées manquantes. Mettre en cache le résultat validé par personnage avec `"use cache"` et `cacheLife("hours")`.
+- Calculer les compteurs à partir des répliques validées et afficher uniquement les sections contenant des répliques. Chaque carte affiche le texte intégral entre guillemets français, le nom du personnage, le titre de l’épisode et le livre d’origine lorsque ces informations sont disponibles. Les répliques dont le livre est absent ou non reconnu restent consultables après les livres numérotés.
+- Utiliser un `h1` pour le nom, un `h2` par groupe et un `blockquote` pour chaque citation. Fournir un titre et une description propres à la fiche via `generateMetadata`. Garder les liens et les citations dans le HTML rendu côté serveur, avec un focus visible sur les éléments interactifs. L’écoute audio est prévue en V2 selon le cahier des charges.
+
+**Critères d’acceptation**
+
+- Depuis une carte du listing et par accès direct à l’URL, la fiche affiche le portrait et les répliques du bon personnage. Le lien de retour fonctionne sur les trois formats.
+- Les répliques renvoyées par l’API sont toutes consultables, les livres suivent l’ordre I à VI et les compteurs correspondent au contenu affiché. Les citations longues et les noms longs restent lisibles.
+- La fiche distingue le chargement, une réponse valide sans répliques, une fiche introuvable et un échec d’API. En cas d’échec, un message et une action « Réessayer » sont disponibles. Un portrait indisponible conserve son cadre avec le visuel de remplacement.
+- Les cartes suivent la disposition 1, 2 et 2 aux formats mobile, tablette et ordinateur. Les contenus restent lisibles à 200 % de zoom et sans défilement horizontal de 320 à 1 920 px.
+
+### 2. Prompt
+
+Demande utilisée pour préparer cette entrée. Le prompt d’intégration sera ajouté après avoir été utilisé.
+
+> récupère les .md dans docs (attention j'ai rajouté un recap)
+>
+> On va écrire l'étape 5 pour AI_LOG.md, toujours dans même structure et exigence.
+>
+> l'étape 5 concerne la page d'un personne en détail. sert toi des maquettes personnages détails dans les 3 formats et toujours connecté avec l'api
+
+Demande de refactorisation.
+
+> Extraire le composant `CarteReplique` dans `components/CarteReplique.tsx` pour rendre le code plus lisible, puis l’appeler depuis `app/personnage/[nom]/page.tsx`.
+
+### 3. Analyse du résultat
+
+La lecture du [prototype de fiche](../app/personnage/%5Bnom%5D/page.tsx) permet de préparer les décisions suivantes. L’analyse du rendu sera complétée après l’intégration.
+
+| Élément observé                                                                                                       | Décision                                                                                                                          | Justification                                                                                                                                                                             |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Le prototype utilise déjà la route dynamique, le retour vers `/personnage` et l’endpoint de répliques par personnage. | Conserver ce parcours et le nom transmis par la carte.                                                                            | La fiche s’ouvre depuis le listing et peut être consultée par son URL.                                                                                                                    |
+| Le titre et le lien précèdent les citations. Le bandeau, le portrait et les compteurs des maquettes sont absents.     | Intégrer le bandeau et ses compteurs à partir des données. Utiliser le portrait distant et ajouter le retour dans le flux mobile. | Le nom, le portrait et le retour identifient la fiche et permettent de poursuivre la navigation. Les descriptifs et chiffres illustratifs de Perceval servent d’exemples de mise en page. |
+| La page utilise une grille qui passe à deux cartes à 1 024 px.                                                        | Passer à deux cartes dès 768 px avec Flexbox.                                                                                     | Les maquettes tablette et ordinateur et le cahier des charges prévoient deux cartes par ligne.                                                                                            |
+| Les livres suivent l’ordre d’arrivée des données et la réponse est typée directement dans la page.                    | Normaliser, valider, trier et mettre en cache dans la couche de données.                                                          | Le classement dépend du numéro de livre et la page reçoit des données validées.                                                                                                           |
+| Le prototype appelle `notFound()` pour toute réponse JSON qui ne correspond pas à la forme attendue.                  | Distinguer une fiche introuvable d’une erreur de service ou de format.                                                            | Le visiteur peut réessayer lorsque la récupération échoue.                                                                                                                                |
+| Les maquettes illustrent un bouton de lecture et un dépliage de citation longue.                                      | Appliquer le périmètre V1 et afficher le texte intégral dans la carte.                                                            | Le cahier des charges réserve le lecteur audio à la V2. Le texte complet reste accessible dans le flux de lecture.                                                                        |
+
+Le rendu de la carte, le cadre décoratif et l’ouverture des répliques longues sont réunis dans [CarteReplique.tsx](../components/CarteReplique.tsx). La [fiche personnage](../app/personnage/%5Bnom%5D/page.tsx) importe le composant et lui transmet chaque réplique du livre en cours.
+
+### 4. Vérification
+
+Les trois maquettes HTML, le cahier des charges, le récapitulatif et le prototype ont été comparés. Les contrôles suivants portent sur la fiche après intégration.
+
+- [ ] Comparer la fiche aux trois maquettes à 320, 768 et 1 280 px. Contrôler les seuils à 767, 768, 1 023 et 1 024 px, l’absence de défilement horizontal jusqu’à 1 920 px et la lisibilité à 200 % de zoom, notamment avec un nom long et une réplique longue.
+- [ ] Vérifier sur l’API réelle la fiche de Perceval puis celle d’un personnage dont le nom contient un accent, un espace ou une apostrophe. Comparer les répliques, les compteurs, le portrait et l’ordre des livres aux données reçues. Tester aussi les métadonnées manquantes et l’indisponibilité du portrait.
+- [ ] Simuler le chargement lent, la liste vide, un personnage introuvable, une erreur HTTP, un `status: 0` et un JSON mal formé. Vérifier la reprise après erreur et la réutilisation du cache par personnage.
+- [ ] Tester le parcours carte → fiche → listing avec `Tab` et `Entrée`, le focus visible et le retour au toucher sur un téléphone. Vérifier la hiérarchie des titres, les contrastes et les métadonnées de la fiche.
+- [ ] Exécuter `npm run lint` et `npm run build`, puis relever les scores Lighthouse mobile et EcoIndex sur la version compilée.
