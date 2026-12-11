@@ -123,7 +123,7 @@ Les seuils sont choisis selon la largeur disponible pour le contenu. Avant 768 p
 | Accueil · Aperçu des personnages             |                           2 |            3 |              6 |
 | Accueil · Sélection de répliques             |                           1 |            1 |              3 |
 | Accueil · Les Six Livres et liste des livres |                           2 |            3 |              6 |
-| Liste des personnages                        |                           2 |            4 |              6 |
+| Liste des personnages                        |                           2 |            3 |              5 |
 | Fiche personnage · Répliques par livre       |                           1 |            2 |              2 |
 | Fiche livre · Répliques par personnage       |                           1 |            2 |              2 |
 

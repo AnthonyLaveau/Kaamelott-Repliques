@@ -82,10 +82,10 @@ La spécification reprend le [cahier des charges](cahier-des-charges.md) et les 
 
 **Comportement responsive**
 
-| Format | Disposition | Maquette |
-| --- | --- | --- |
-| Mobile, moins de 768 px | Deux cartes par ligne et menu repliable. | [Maquette mobile](maquette/listing-personnage-mobile.html) |
-| Tablette, de 768 à 1 023 px | Quatre cartes par ligne et menu repliable. | [Maquette tablette](maquette/listing-personnage-tablette.html) |
+| Format                           | Disposition                                 | Maquette                                                        |
+| -------------------------------- | ------------------------------------------- | --------------------------------------------------------------- |
+| Mobile, moins de 768 px          | Deux cartes par ligne et menu repliable.    | [Maquette mobile](maquette/listing-personnage-mobile.html)      |
+| Tablette, de 768 à 1 023 px      | Quatre cartes par ligne et menu repliable.  | [Maquette tablette](maquette/listing-personnage-tablette.html)  |
 | Ordinateur, à partir de 1 024 px | Six cartes par ligne et navigation visible. | [Maquette ordinateur](maquette/listing-personnage-desktop.html) |
 
 À 768 px, vérifier que les cartes gardent assez de place pour les portraits et les noms sur quatre colonnes. À 1 024 px, vérifier que la navigation et les six cartes tiennent dans leur espace sans rendre les noms difficiles à lire.
@@ -115,13 +115,13 @@ Demande utilisée pour préparer cette entrée. Le prompt d’intégration de la
 
 La lecture du [listing actuel](../app/personnage/page.tsx) permet de relever les écarts à traiter pendant l’intégration des maquettes.
 
-| Élément observé | Décision | Justification |
-| --- | --- | --- |
-| La page construit les liens et les URL de portraits à partir du nom renvoyé par l’API. | Conserver le principe. | La carte associe déjà le nom affiché au portrait et à la fiche du même personnage. |
-| Le prototype déclare la route `/personnage` et construit le lien de détail avec le nom du personnage. | Garder `/personnage` et utiliser la carte de l’entrée 3 pour le lien et le compteur. | La carte centralise l’affichage et la navigation vers `/personnage/<slug>`. |
-| Le prototype appelle `GET /personnage/all` et affiche les noms dans l’ordre reçu. | Adapter la récupération des données. | Le cahier prévoit un index trié construit à partir des répliques de `GET /all`, avec validation et cache côté serveur. |
-| Le code et les maquettes emploient une grille CSS. | Reproduire les dispositions 2, 4 et 6 cartes par ligne avec Flexbox. | Le cahier prescrit Flexbox pour les listes de cartes. |
-| Les maquettes montrent des portraits illustrés, une recherche et des filtres. | Utiliser les portraits de l’API et réserver la recherche et les filtres à la V2. | La V1 permet de parcourir directement la liste alphabétique. |
+| Élément observé                                                                                       | Décision                                                                             | Justification                                                                                                          |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| La page construit les liens et les URL de portraits à partir du nom renvoyé par l’API.                | Conserver le principe.                                                               | La carte associe déjà le nom affiché au portrait et à la fiche du même personnage.                                     |
+| Le prototype déclare la route `/personnage` et construit le lien de détail avec le nom du personnage. | Garder `/personnage` et utiliser la carte de l’entrée 3 pour le lien et le compteur. | La carte centralise l’affichage et la navigation vers `/personnage/<slug>`.                                            |
+| Le prototype appelle `GET /personnage/all` et affiche les noms dans l’ordre reçu.                     | Adapter la récupération des données.                                                 | Le cahier prévoit un index trié construit à partir des répliques de `GET /all`, avec validation et cache côté serveur. |
+| Le code et les maquettes emploient une grille CSS.                                                    | Reproduire les dispositions 2, 3 et 5 cartes par ligne avec Flexbox.                 | Le cahier prescrit Flexbox pour les listes de cartes.                                                                  |
+| Les maquettes montrent des portraits illustrés, une recherche et des filtres.                         | Utiliser les portraits de l’API et réserver la recherche et les filtres à la V2.     | La V1 permet de parcourir directement la liste alphabétique.                                                           |
 
 ### 4. Vérification
 

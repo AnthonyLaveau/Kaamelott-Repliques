@@ -62,14 +62,31 @@ h6 {
   }
 }
 
+.listing > a {
+  flex: 0 0 calc((100% - 1rem) / 2);
+}
+
+@media (min-width: 48rem) {
+  .listing > a {
+    flex-basis: calc((100% - 3rem) / 4);
+  }
+}
+
+@media (min-width: 64rem) {
+  .listing > a {
+    flex-basis: calc((100% - 5rem) / 6);
+  }
+}
+
 @media (max-width: 18rem) {
-  .listing {
-    grid-template-columns: minmax(0, 1fr);
+  .listing > a {
+    flex-basis: 100%;
   }
 }
 
 .burger {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 4px;
 }
 .burger i {
