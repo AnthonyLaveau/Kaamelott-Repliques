@@ -1,63 +1,58 @@
 "use client";
-import { useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-// import { REPLIQUES } from "@/lib/repliques";
 
-// const LINKS = [
-//   { href: "/", label: "Accueil" },
-//   ...REPLIQUES.map((replique) => ({
-//     href: `/replique/${replique.slug}`,
-//     label: replique.title,
-//   })),
-// ];
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+
+const links = [
+  { href: "/personnage", label: "Personnage" },
+  { href: "/livre", label: "Livre" },
+];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false); // état du menu sur petit écran
-  const pathname = usePathname(); // URL courante, pour signaler le lien actif
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnResize = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", closeOnResize);
+    return () => desktop.removeEventListener("change", closeOnResize);
+  }, [open]);
 
   return (
-    <nav className="border-b border-gray-200 bg-gray-50">
-      <div className="container mx-auto flex flex-wrap items-center justify-between px-4 py-2">
-        <Link href="/" className="py-2 text-xl font-bold">
-          Kaamelott Repliques
-        </Link>
-
-        {/* Bouton d’ouverture : visible sous lg uniquement, cible tactile de 44 px */}
-        <button
-          type="button"
-          className="inline-flex size-11 items-center justify-center rounded-md border border-gray-300 lg:hidden"
-          aria-controls="main-menu"
-          aria-expanded={open}
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-          onClick={() => setOpen(!open)}
-        >
-          <span aria-hidden="true">{open ? "✕" : "☰"}</span>
-        </button>
-
-        <div
-          id="main-menu"
-          className={`${open ? "block" : "hidden"} w-full lg:block lg:w-auto`}
-        >
-          <ul className="flex flex-col py-2 lg:flex-row lg:gap-1 lg:py-0">
-            {/* {{LINKS.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={`block rounded-md px-3 py-2 ${active ? "font-semibold text-gray-900" : "text-gray-600 hover:text-gray-900"}`}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })} */}
-          </ul>
-        </div>
-      </div>
+    <nav aria-label="Navigation principale"
+      className="site-width relative flex items-center justify-between gap-2 py-4"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}
+    >
+      <Link href="/" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-2 font-headline text-xl text-primary md:text-2xl">
+        <span aria-hidden="true" className="rounded border border-secondary bg-primary px-2 py-1 text-panel">♜</span>
+        Kaamelott Réplique
+      </Link>
+      <button ref={trigger} type="button" aria-controls="menu" aria-expanded={open}
+        aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+        onClick={() => setOpen(!open)}
+        className="menu-toggle flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded border border-secondary px-2 text-primary">
+        <span className="burger" aria-hidden="true"><i /><i /><i /></span>
+        Menu
+      </button>
+      <ul id="menu" className="nav-links" data-open={open}>
+        {links.map(({ href, label }) => (
+          <li key={href}>
+            <Link href={href} onClick={() => setOpen(false)} className="flex min-h-11 items-center px-3 hover:underline">{label}</Link>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }
