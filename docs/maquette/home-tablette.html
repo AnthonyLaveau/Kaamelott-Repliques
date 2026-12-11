@@ -1,423 +1,1172 @@
-<!DOCTYPE html><html lang="fr"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kaamelott Réplique — Accueil Tablette</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#6E1E1E',
-        'on-primary': '#FCEFD7',
-        'primary-hover': '#601315',
-        'secondary': '#C5A059',
-        'on-secondary': '#2C221E',
-        'gold-dark': '#775A19',
-        'gold-light': '#FFEFD7',
-        'surface': '#E8DCC4',
-        'on-surface': '#2C221E',
-        'surface-container': '#EDE1C9',
-        'on-surface-container': '#2C221E',
-        'surface-container-low': '#FCEFD7',
-        'on-surface-container-low': '#2C221E',
-        'surface-container-high': '#D1C5AE',
-        'on-surface-container-high': '#2C221E',
-        'on-surface-variant': '#4D4634',
-        'outline': '#9A907B',
-      },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Uncial Antiqua"', 'sans-serif'],
-        'headline': ['"Uncial Antiqua"', 'sans-serif'],
-        'title': ['"Lora"', 'sans-serif'],
-        'body': ['"Lora"', 'sans-serif'],
-        'label': ['"Lora"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
-        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
-        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '250ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;family=Uncial+Antiqua&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
-</head>
-<body class="bg-surface text-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaamelott Réplique — Accueil Desktop</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#6E1E1E",
+              "on-primary": "#FCEFD7",
+              "primary-hover": "#601315",
+              secondary: "#C5A059",
+              "on-secondary": "#2C221E",
+              "gold-dark": "#775A19",
+              "gold-light": "#FFEFD7",
+              surface: "#E8DCC4",
+              "on-surface": "#2C221E",
+              "surface-container": "#EDE1C9",
+              "on-surface-container": "#2C221E",
+              "surface-container-low": "#FCEFD7",
+              "on-surface-container-low": "#2C221E",
+              "surface-container-high": "#D1C5AE",
+              "on-surface-container-high": "#2C221E",
+              "on-surface-variant": "#4D4634",
+              outline: "#9A907B",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "24px",
+            },
+            fontFamily: {
+              display: ['"Uncial Antiqua"', "sans-serif"],
+              headline: ['"Uncial Antiqua"', "sans-serif"],
+              title: ['"Lora"', "sans-serif"],
+              body: ['"Lora"', "sans-serif"],
+              label: ['"Lora"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "400",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "40px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "400",
+                },
+              ],
+              "headline-lg": [
+                "36px",
+                {
+                  lineHeight: "44px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "400",
+                },
+              ],
+              "headline-lg-mobile": [
+                "26px",
+                { lineHeight: "34px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "title-lg": [
+                "20px",
+                { lineHeight: "28px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "18px",
+                { lineHeight: "28px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "15px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.4px",
+                  fontWeight: "600",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "250ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;family=Uncial+Antiqua&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased">
+    <div
+      class="min-h-[1024px] flex flex-col"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <!-- Header -->
+      <header class="border-b border-secondary bg-surface">
+        <div
+          class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg"
+        >
+          <a href="#top" class="flex items-center gap-gutter-sm group">
+            <span
+              class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-primary text-on-primary border border-secondary"
+            >
+              <span
+                class="material-symbols-outlined text-body-lg"
+                aria-hidden="true"
+                >shield</span
+              >
+            </span>
+            <span
+              class="font-headline text-headline-md text-primary group-hover:text-primary-hover transition-colors duration-state-change"
+              data-design-text-token="headline-md"
+              >Kaamelott Réplique</span
+            >
+          </a>
 
-    <!-- Tablet Header (768px — Brand + Menu button matching Figma Tablette) -->
-    <header class="border-b border-secondary bg-surface">
-      <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
-        <a href="#top" class="flex items-center gap-gutter-sm group">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-primary text-on-primary border border-secondary shrink-0">
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">shield</span>
-          </span>
-          <span class="font-headline text-headline-md text-primary group-hover:text-primary-hover transition-colors duration-state-change" data-design-text-token="headline-md">Kaamelott Réplique</span>
-        </a>
+          <nav
+            aria-label="Navigation principale"
+            class="flex items-center gap-gutter-xl"
+          >
+            <a
+              href="#personnages"
+              class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change"
+              data-design-text-token="label-lg"
+              >Par Personnage</a
+            >
+            <a
+              href="#livres"
+              class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change"
+              data-design-text-token="label-lg"
+              >Par Livre</a
+            >
+          </nav>
+        </div>
+      </header>
 
-        <button id="tablet-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-container-low text-primary border border-secondary rounded-sm font-label text-label-lg hover:border-primary transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu</span>
-          <span data-design-text-token="label-lg">Menu</span>
-        </button>
-      </div>
+      <!-- Main Content -->
+      <main id="top" class="flex-1">
+        <!-- Hero Section -->
+        <section
+          class="max-w-7xl mx-auto px-gutter-lg py-section border-b border-secondary"
+        >
+          <div
+            class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center"
+          >
+            <!-- Left Column: Copy + CTAs -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span
+                  class="font-label text-label-sm text-gold-dark uppercase tracking-widest"
+                  data-design-text-token="label-sm"
+                  >Chroniques de Logres</span
+                >
+                <h1
+                  class="font-display text-display-lg text-primary text-balance"
+                  data-design-text-token="display-lg"
+                >
+                  Les Répliques de la Table Ronde
+                </h1>
+                <p
+                  class="font-body text-body-lg text-on-surface max-w-prose text-pretty"
+                  data-design-text-token="body-lg"
+                >
+                  Retrouvez les tirades les plus cultes de Kaamelott, classées
+                  par chevalier et par Livre, dans leur écrin de parchemin.
+                </p>
+              </div>
 
-      <nav id="tablet-nav" aria-label="Navigation tablette" class="hidden border-t border-surface-container-high bg-surface-container px-gutter-lg py-gutter-sm flex-col gap-gutter-sm">
-        <a href="#personnages" class="font-label text-label-lg text-on-surface hover:text-primary py-gutter-xs" data-design-text-token="label-lg">Par Personnage</a>
-        <a href="#livres" class="font-label text-label-lg text-on-surface hover:text-primary py-gutter-xs" data-design-text-token="label-lg">Par Livre</a>
-        <a href="#citation-honneur" class="font-label text-label-lg text-primary py-gutter-xs" data-design-text-token="label-lg">Aléatoire</a>
-      </nav>
-    </header>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <!-- COMPONENT: button-with-icon -->
+                <a
+                  href="#personnages"
+                  data-component-id="button-with-icon"
+                  data-component-type="button"
+                  data-component-variant="with-icon"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary border border-secondary rounded-sm font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                >
+                  <span
+                    class="material-symbols-outlined text-body-lg"
+                    aria-hidden="true"
+                    >groups</span
+                  >
+                  <span data-design-text-token="label-lg">Par personnage</span>
+                </a>
 
-    <!-- Main Content -->
-    <main id="top" class="flex-1">
+                <!-- COMPONENT: button-secondary -->
+                <a
+                  href="#livres"
+                  data-component-id="button-secondary"
+                  data-component-type="button"
+                  data-component-variant="secondary"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface-container-low text-primary border border-primary rounded-sm font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                >
+                  <span
+                    class="material-symbols-outlined text-body-lg"
+                    aria-hidden="true"
+                    >menu_book</span
+                  >
+                  <span data-design-text-token="label-lg">Par livre</span>
+                </a>
+              </div>
+            </div>
 
-      <!-- Hero Section (Visual full-width on top, then copy + side-by-side CTAs matching Figma Tablette) -->
-      <section class="px-gutter-lg py-gutter-xl border-b border-secondary flex flex-col gap-gutter-lg">
-        <div class="bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm">
-          <div class="border border-primary rounded-sm overflow-hidden">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjoqWt7F1hGSzaLfa_tkfSx-7wjRMu7bMsll7ESEqJ5TvTWS15tGanpvyudpDstIoz7-DxE0h_CTiAtV6Q1ZyZRkGoBzJCikeOK2c4qf_kXT6aELpNNIDsY2zWiF2OulxF-jGS8JFVOwkljnAPV4wHMkW3GMHoBiZtLnwFTtLSmjhKZxib5CK05h3VdiBlTZRkBDmXvcWrkj_optI6XyFHJw5pK0-YfwxYkYGvF3TngteAtolV1ltkEs0" alt="La Table Ronde de Kaamelott éclairée à la bougie" class="w-full h-64 object-cover">
+            <!-- Right Column: Framed Round Table Visual + Live Quote Frame -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <div
+                class="bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm"
+              >
+                <div class="border border-primary rounded-sm overflow-hidden">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrCZU2KqJCBvsSzD2JXbyzF0X5dagGH1BEluZArMaIJMy2nAfZ9rdrj53RYHU6LaQD2qkTV3kKmE9uRxBZauoZQrn2oiiIniCFFqrLHGQDn0fK9gdDvHa0HpndzOtFd7tjpQMOp8ELK_yRt21sqxQ6VXvhS4PboQeb6AqDsaxO9AIRBWGw1Q4UNhyBXxaz3snSDLBsdxIXcWNxMiFffhYRRuH9KUZKgtUUkznFV3Io0OtsMbfkJjezh4hgc"
+                    alt="La Table Ronde de Kaamelott éclairée à la bougie"
+                    class="w-full h-72 object-cover"
+                  />
+                </div>
+              </div>
+
+              <!-- Ornate Live Quote Frame (Style Parchemin) -->
+              <div
+                id="citation-honneur"
+                class="relative bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md shadow-sm"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    d="M1 15V1H15"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  ></path>
+                  <circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle>
+                </svg>
+                <svg
+                  aria-hidden="true"
+                  class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    d="M1 1H15V15"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  ></path>
+                  <circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle>
+                </svg>
+                <svg
+                  aria-hidden="true"
+                  class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    d="M1 1V15H15"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  ></path>
+                  <circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle>
+                </svg>
+                <svg
+                  aria-hidden="true"
+                  class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    d="M15 1V15H1"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  ></path>
+                  <circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle>
+                </svg>
+                <div
+                  class="border border-primary rounded-sm p-gutter-md bg-surface flex flex-col gap-gutter-sm"
+                >
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span
+                      class="font-label text-label-sm text-gold-dark uppercase tracking-wider"
+                      data-design-text-token="label-sm"
+                      >Réplique du moment</span
+                    >
+                    <span
+                      id="live-quote-meta"
+                      class="font-label text-label-sm text-on-surface-variant"
+                      data-design-text-token="label-sm"
+                      >Perceval · Livre I</span
+                    >
+                  </div>
+                  <blockquote
+                    id="live-quote-text"
+                    class="font-body text-body-lg text-on-surface italic text-pretty"
+                    data-design-text-token="body-lg"
+                  >
+                    « C&#39;est pas faux. »
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Par Personnage -->
+        <section
+          id="personnages"
+          class="max-w-7xl mx-auto px-gutter-lg py-section border-b border-secondary"
+        >
+          <div
+            class="flex items-end justify-between gap-gutter-md mb-gutter-xl"
+          >
+            <div class="flex flex-col gap-gutter-xs">
+              <span
+                class="font-label text-label-sm text-gold-dark uppercase tracking-widest"
+                data-design-text-token="label-sm"
+                >Par Personnage</span
+              >
+              <h2
+                class="font-headline text-headline-lg text-primary"
+                data-design-text-token="headline-lg"
+              >
+                Personnages
+              </h2>
+              <p
+                class="font-body text-body-md text-on-surface-variant"
+                data-design-text-token="body-md"
+              >
+                Choisissez un chevalier ou un notable pour explorer toutes ses
+                répliques cultes.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-lg items-stretch"
+          >
+            <!-- Arthur -->
+            <a
+              href="#arthur"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change"
+            >
+              <div
+                class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm"
+              >
+                <div class="border border-primary rounded-sm overflow-hidden">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrD8BZBq8AqODOnnVjugka3NEKb3qC2mzNrBkI9k0BjwvWkm4TXe1EGMMX9C264253RG_j_2_Heqj28ew_KRY9jOEojihinv1NoW-Rt4IN1y7eBcKCFApAlAcxAfTTPwfBbrwXbAoIZDmpL6H1LBRNPeYjRLtysm1vjuM0eEGtNlndr5thOxnK7IGGSoefSh6DQ5Vgowq5kZ3eEiRQc7GlHYGALaeLPjDqoDtZtjVqr-tKCZoFE"
+                    alt="Arthur Pendragon"
+                    class="w-full aspect-square object-cover"
+                  />
+                </div>
+              </div>
+              <div class="text-center pb-gutter-xs">
+                <h3
+                  class="font-headline text-headline-sm text-primary group-hover:text-primary-hover"
+                  data-design-text-token="headline-sm"
+                >
+                  Arthur
+                </h3>
+                <p
+                  class="font-body text-body-sm text-on-surface-variant"
+                  data-design-text-token="body-sm"
+                >
+                  48 répliques
+                </p>
+              </div>
+            </a>
+
+            <!-- Perceval -->
+            <a
+              href="#perceval"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change"
+            >
+              <div
+                class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm"
+              >
+                <div class="border border-primary rounded-sm overflow-hidden">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrBj3VHFWXuYsUfLQtTr_e4F8e5lSmfG6Mc_QLg0hkYQcGBMatfWM-FHRIawCBAj5-KhcPeLLha3cdDcffuAR5-sJxj6EwkprbeuyoWbKPhBDJMwQod2A0EboG08iTPJnkrVAfB6bG6Mmq3Az-mkTdVyJAjkWKskNfgXl7hyPzeJxBlbYazLlqioSZy5BjR39iqVh7eKwLT9f4iEeyRCBQgrcnJ6UJqQZS7-abfN8eFHu2mGxJKA"
+                    alt="Perceval de Galles"
+                    class="w-full aspect-square object-cover"
+                  />
+                </div>
+              </div>
+              <div class="text-center pb-gutter-xs">
+                <h3
+                  class="font-headline text-headline-sm text-primary group-hover:text-primary-hover"
+                  data-design-text-token="headline-sm"
+                >
+                  Perceval
+                </h3>
+                <p
+                  class="font-body text-body-sm text-on-surface-variant"
+                  data-design-text-token="body-sm"
+                >
+                  62 répliques
+                </p>
+              </div>
+            </a>
+
+            <!-- Karadoc -->
+            <a
+              href="#karadoc"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change"
+            >
+              <div
+                class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm"
+              >
+                <div class="border border-primary rounded-sm overflow-hidden">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrAbCgG9d2ahTsAVyxaovO_X0x1cktTOqOgwmReb2MPoJL6nEvN8ZF_SjNnX2rvUGfVSoHp3qDwuaHKwlsZLRO1dLySgd_h7McSS91iuN0SDsjz_7-NSi9X94xd90IE2rQGZ6kIji-8NY5wp7x4rV92_2O3HYMhJ39bgwoPnS-nYBLPBZRH8IPlCZ1iTnZ8PZfXOpTBkSMc1vYrHJlGQCGsT9c7oD6jF6Axijnzs_y3UmBTNX67N"
+                    alt="Karadoc de Vannes"
+                    class="w-full aspect-square object-cover"
+                  />
+                </div>
+              </div>
+              <div class="text-center pb-gutter-xs">
+                <h3
+                  class="font-headline text-headline-sm text-primary group-hover:text-primary-hover"
+                  data-design-text-token="headline-sm"
+                >
+                  Karadoc
+                </h3>
+                <p
+                  class="font-body text-body-sm text-on-surface-variant"
+                  data-design-text-token="body-sm"
+                >
+                  41 répliques
+                </p>
+              </div>
+            </a>
+
+            <!-- Léodagan -->
+            <a
+              href="#leodagan"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change"
+            >
+              <div
+                class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm"
+              >
+                <div class="border border-primary rounded-sm overflow-hidden">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrCYcg-ltP_YRSVkYuTOvUWJ6PODMx6PTRQsgkNQ4R2HorepnPZcVXOmU-FzyV4cwLTONUThWNCqSY-AZnuj6Ucbv-TpAXJooPWPk42BfZmLulDqsnoLLGdPJPTXoM7L0xGNX2YegntznYiJwNasPMb-6QEd3KWQYJmCcRcmU_2yfaeoKr-eJEGTiPvBliVOMdNA19BfqRI9VYlcSZyFDXItuwIbBhxTI6Tjovabt1tNbh9A5lRetw"
+                    alt="Léodagan de Carmélide"
+                    class="w-full aspect-square object-cover"
+                  />
+                </div>
+              </div>
+              <div class="text-center pb-gutter-xs">
+                <h3
+                  class="font-headline text-headline-sm text-primary group-hover:text-primary-hover"
+                  data-design-text-token="headline-sm"
+                >
+                  Léodagan
+                </h3>
+                <p
+                  class="font-body text-body-sm text-on-surface-variant"
+                  data-design-text-token="body-sm"
+                >
+                  37 répliques
+                </p>
+              </div>
+            </a>
+
+            <!-- Bohort -->
+            <a
+              href="#bohort"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change"
+            >
+              <div
+                class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm"
+              >
+                <div class="border border-primary rounded-sm overflow-hidden">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrCz3lm2n_4b1D5Y6Vv5qYvn9FPYLvJRrXaQ96BWplx5nf3qjQ-xz4LuEXvWcn8V5rqUY96YCINk-2i-dkGHb9xUQLdIfr0Lc-Z9qMtt0qK3PVhJHj8TgYjwYLfta38-eb9ivCR54QaHMdRMGTOydnLlHywdwIW3Pg9lhyyjF1QS1MkCur8p5OlgsBMyZEjS7BiCQXE8Mvb9xH-6QPKi_KmpEyLSDuQA8ghgCOEQbUmmWNn9QCw"
+                    alt="Bohort de Gaunes"
+                    class="w-full aspect-square object-cover"
+                  />
+                </div>
+              </div>
+              <div class="text-center pb-gutter-xs">
+                <h3
+                  class="font-headline text-headline-sm text-primary group-hover:text-primary-hover"
+                  data-design-text-token="headline-sm"
+                >
+                  Bohort
+                </h3>
+                <p
+                  class="font-body text-body-sm text-on-surface-variant"
+                  data-design-text-token="body-sm"
+                >
+                  29 répliques
+                </p>
+              </div>
+            </a>
+
+            <!-- Merlin -->
+            <a
+              href="#merlin"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change"
+            >
+              <div
+                class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm"
+              >
+                <div class="border border-primary rounded-sm overflow-hidden">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrAdx8xEJzBxR-KmfF6-8DcOfXMa3av7I3QRjOtYUMKv-jIp9CMFvM837wlMNSWfGjJOsgXhzfV7tUpbhxdOthtS7Hx-Kxduf9Ad6mJJwf_tiJjmx1mXXz99E8qGp_nr5T-1mhG-qOTzPCtLwxx00hukec7J3QkSr7zk4eTzW_lK8A9YErWrWDKH9ScjHKuanybwRoH5qxgtC6tim6sP8mP_m3QQwDsbMfv-u0-Cl2QQZADB5ZM"
+                    alt="Merlin l&#39;Enchanteur"
+                    class="w-full aspect-square object-cover"
+                  />
+                </div>
+              </div>
+              <div class="text-center pb-gutter-xs">
+                <h3
+                  class="font-headline text-headline-sm text-primary group-hover:text-primary-hover"
+                  data-design-text-token="headline-sm"
+                >
+                  Merlin
+                </h3>
+                <p
+                  class="font-body text-body-sm text-on-surface-variant"
+                  data-design-text-token="body-sm"
+                >
+                  24 répliques
+                </p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Section: Cadres de citations cultes -->
+        <section
+          class="max-w-7xl mx-auto px-gutter-lg py-section border-b border-secondary"
+        >
+          <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+            <span
+              class="font-label text-label-sm text-gold-dark uppercase tracking-widest"
+              data-design-text-token="label-sm"
+              >Sélection du Codex</span
+            >
+            <h2
+              class="font-headline text-headline-lg text-primary"
+              data-design-text-token="headline-lg"
+            >
+              Extraits de la Semaine
+            </h2>
+          </div>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch"
+          >
+            <!-- Quote Card 1 -->
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="relative h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md flex flex-col"
+            >
+              <svg
+                aria-hidden="true"
+                class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M1 15V1H15"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                ></path>
+                <circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle>
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M1 1H15V15"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                ></path>
+                <circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle>
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M1 1V15H15"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                ></path>
+                <circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle>
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M15 1V15H1"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                ></path>
+                <circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle>
+              </svg>
+              <div
+                class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col gap-gutter-md"
+              >
+                <header
+                  class="flex items-center gap-gutter-sm border-b border-secondary pb-gutter-sm"
+                >
+                  <div
+                    class="w-11 h-11 rounded-full border-2 border-secondary p-0.5 bg-surface-container-low shrink-0"
+                  >
+                    <img
+                      src="https://lh3.googleusercontent.com/aida/ALJJyrD8BZBq8AqODOnnVjugka3NEKb3qC2mzNrBkI9k0BjwvWkm4TXe1EGMMX9C264253RG_j_2_Heqj28ew_KRY9jOEojihinv1NoW-Rt4IN1y7eBcKCFApAlAcxAfTTPwfBbrwXbAoIZDmpL6H1LBRNPeYjRLtysm1vjuM0eEGtNlndr5thOxnK7IGGSoefSh6DQ5Vgowq5kZ3eEiRQc7GlHYGALaeLPjDqoDtZtjVqr-tKCZoFE"
+                      alt="Arthur"
+                      class="w-full h-full rounded-full object-cover border border-primary"
+                    />
+                  </div>
+                  <div>
+                    <h3
+                      class="font-title text-title-md text-primary"
+                      data-design-text-token="title-md"
+                    >
+                      Arthur
+                    </h3>
+                    <p
+                      class="font-label text-label-sm text-on-surface-variant"
+                      data-design-text-token="label-sm"
+                    >
+                      Livre I · Couteaux et fourchettes
+                    </p>
+                  </div>
+                </header>
+                <p
+                  class="font-body text-body-md text-on-surface italic text-pretty"
+                  data-design-text-token="body-md"
+                >
+                  « Il commence doucement à me faire chier celui-là ! »
+                </p>
+              </div>
+            </article>
+
+            <!-- Quote Card 2 -->
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="relative h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md flex flex-col"
+            >
+              <svg
+                aria-hidden="true"
+                class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M1 15V1H15"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                ></path>
+                <circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle>
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M1 1H15V15"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                ></path>
+                <circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle>
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M1 1V15H15"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                ></path>
+                <circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle>
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M15 1V15H1"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                ></path>
+                <circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle>
+              </svg>
+              <div
+                class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col gap-gutter-md"
+              >
+                <header
+                  class="flex items-center gap-gutter-sm border-b border-secondary pb-gutter-sm"
+                >
+                  <div
+                    class="w-11 h-11 rounded-full border-2 border-secondary p-0.5 bg-surface-container-low shrink-0"
+                  >
+                    <img
+                      src="https://lh3.googleusercontent.com/aida/ALJJyrAbCgG9d2ahTsAVyxaovO_X0x1cktTOqOgwmReb2MPoJL6nEvN8ZF_SjNnX2rvUGfVSoHp3qDwuaHKwlsZLRO1dLySgd_h7McSS91iuN0SDsjz_7-NSi9X94xd90IE2rQGZ6kIji-8NY5wp7x4rV92_2O3HYMhJ39bgwoPnS-nYBLPBZRH8IPlCZ1iTnZ8PZfXOpTBkSMc1vYrHJlGQCGsT9c7oD6jF6Axijnzs_y3UmBTNX67N"
+                      alt="Karadoc"
+                      class="w-full h-full rounded-full object-cover border border-primary"
+                    />
+                  </div>
+                  <div>
+                    <h3
+                      class="font-title text-title-md text-primary"
+                      data-design-text-token="title-md"
+                    >
+                      Karadoc
+                    </h3>
+                    <p
+                      class="font-label text-label-sm text-on-surface-variant"
+                      data-design-text-token="label-sm"
+                    >
+                      Livre I · Le Pain
+                    </p>
+                  </div>
+                </header>
+                <p
+                  class="font-body text-body-md text-on-surface italic text-pretty"
+                  data-design-text-token="body-md"
+                >
+                  « Ce pain-là, il est cuit trop vite dans un four trop chaud :
+                  la mie n&#39;a pas le temps de se faire. C&#39;est de la
+                  merde. »
+                </p>
+              </div>
+            </article>
+
+            <!-- Quote Card 3 -->
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="relative h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md flex flex-col"
+            >
+              <svg
+                aria-hidden="true"
+                class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M1 15V1H15"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                ></path>
+                <circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle>
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M1 1H15V15"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                ></path>
+                <circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle>
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M1 1V15H15"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                ></path>
+                <circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle>
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M15 1V15H1"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                ></path>
+                <circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle>
+              </svg>
+              <div
+                class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col gap-gutter-md"
+              >
+                <header
+                  class="flex items-center gap-gutter-sm border-b border-secondary pb-gutter-sm"
+                >
+                  <div
+                    class="w-11 h-11 rounded-full border-2 border-secondary p-0.5 bg-surface-container-low shrink-0"
+                  >
+                    <img
+                      src="https://lh3.googleusercontent.com/aida/ALJJyrBj3VHFWXuYsUfLQtTr_e4F8e5lSmfG6Mc_QLg0hkYQcGBMatfWM-FHRIawCBAj5-KhcPeLLha3cdDcffuAR5-sJxj6EwkprbeuyoWbKPhBDJMwQod2A0EboG08iTPJnkrVAfB6bG6Mmq3Az-mkTdVyJAjkWKskNfgXl7hyPzeJxBlbYazLlqioSZy5BjR39iqVh7eKwLT9f4iEeyRCBQgrcnJ6UJqQZS7-abfN8eFHu2mGxJKA"
+                      alt="Perceval"
+                      class="w-full h-full rounded-full object-cover border border-primary"
+                    />
+                  </div>
+                  <div>
+                    <h3
+                      class="font-title text-title-md text-primary"
+                      data-design-text-token="title-md"
+                    >
+                      Perceval
+                    </h3>
+                    <p
+                      class="font-label text-label-sm text-on-surface-variant"
+                      data-design-text-token="label-sm"
+                    >
+                      Livre I · Ambidextrie
+                    </p>
+                  </div>
+                </header>
+                <p
+                  class="font-body text-body-md text-on-surface italic text-pretty"
+                  data-design-text-token="body-md"
+                >
+                  « Faut arrêter ces conneries de nord et de sud ! Suivant
+                  comment on est tourné, ça change tout ! »
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Section: Par Livre -->
+        <section id="livres" class="max-w-7xl mx-auto px-gutter-lg py-section">
+          <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+            <span
+              class="font-label text-label-sm text-gold-dark uppercase tracking-widest"
+              data-design-text-token="label-sm"
+              >Par Livre</span
+            >
+            <h2
+              class="font-headline text-headline-lg text-primary"
+              data-design-text-token="headline-lg"
+            >
+              Les Six Livres
+            </h2>
+            <p
+              class="font-body text-body-md text-on-surface-variant"
+              data-design-text-token="body-md"
+            >
+              Parcourez les répliques saison par saison.
+            </p>
+          </div>
+
+          <div
+            class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-lg items-stretch"
+          >
+            <a
+              href="#livre-1"
+              class="h-full bg-surface-container-low border border-secondary rounded-sm p-gutter-md flex flex-col items-center justify-center gap-gutter-xs hover:border-primary transition-colors duration-state-change text-center"
+            >
+              <span
+                class="material-symbols-outlined text-primary text-headline-md"
+                aria-hidden="true"
+                >menu_book</span
+              >
+              <h3
+                class="font-headline text-headline-sm text-primary"
+                data-design-text-token="headline-sm"
+              >
+                Livre I
+              </h3>
+              <p
+                class="font-body text-body-sm text-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                100 épisodes
+              </p>
+            </a>
+            <a
+              href="#livre-2"
+              class="h-full bg-surface-container-low border border-secondary rounded-sm p-gutter-md flex flex-col items-center justify-center gap-gutter-xs hover:border-primary transition-colors duration-state-change text-center"
+            >
+              <span
+                class="material-symbols-outlined text-primary text-headline-md"
+                aria-hidden="true"
+                >menu_book</span
+              >
+              <h3
+                class="font-headline text-headline-sm text-primary"
+                data-design-text-token="headline-sm"
+              >
+                Livre II
+              </h3>
+              <p
+                class="font-body text-body-sm text-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                100 épisodes
+              </p>
+            </a>
+            <a
+              href="#livre-3"
+              class="h-full bg-surface-container-low border border-secondary rounded-sm p-gutter-md flex flex-col items-center justify-center gap-gutter-xs hover:border-primary transition-colors duration-state-change text-center"
+            >
+              <span
+                class="material-symbols-outlined text-primary text-headline-md"
+                aria-hidden="true"
+                >menu_book</span
+              >
+              <h3
+                class="font-headline text-headline-sm text-primary"
+                data-design-text-token="headline-sm"
+              >
+                Livre III
+              </h3>
+              <p
+                class="font-body text-body-sm text-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                100 épisodes
+              </p>
+            </a>
+            <a
+              href="#livre-4"
+              class="h-full bg-surface-container-low border border-secondary rounded-sm p-gutter-md flex flex-col items-center justify-center gap-gutter-xs hover:border-primary transition-colors duration-state-change text-center"
+            >
+              <span
+                class="material-symbols-outlined text-primary text-headline-md"
+                aria-hidden="true"
+                >menu_book</span
+              >
+              <h3
+                class="font-headline text-headline-sm text-primary"
+                data-design-text-token="headline-sm"
+              >
+                Livre IV
+              </h3>
+              <p
+                class="font-body text-body-sm text-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                100 épisodes
+              </p>
+            </a>
+            <a
+              href="#livre-5"
+              class="h-full bg-surface-container-low border border-secondary rounded-sm p-gutter-md flex flex-col items-center justify-center gap-gutter-xs hover:border-primary transition-colors duration-state-change text-center"
+            >
+              <span
+                class="material-symbols-outlined text-primary text-headline-md"
+                aria-hidden="true"
+                >menu_book</span
+              >
+              <h3
+                class="font-headline text-headline-sm text-primary"
+                data-design-text-token="headline-sm"
+              >
+                Livre V
+              </h3>
+              <p
+                class="font-body text-body-sm text-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                50 épisodes
+              </p>
+            </a>
+            <a
+              href="#livre-6"
+              class="h-full bg-surface-container-low border border-secondary rounded-sm p-gutter-md flex flex-col items-center justify-center gap-gutter-xs hover:border-primary transition-colors duration-state-change text-center"
+            >
+              <span
+                class="material-symbols-outlined text-primary text-headline-md"
+                aria-hidden="true"
+                >menu_book</span
+              >
+              <h3
+                class="font-headline text-headline-sm text-primary"
+                data-design-text-token="headline-sm"
+              >
+                Livre VI
+              </h3>
+              <p
+                class="font-body text-body-sm text-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                9 épisodes
+              </p>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="border-t border-secondary bg-surface-container">
+        <div
+          class="max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md"
+        >
+          <p
+            class="font-body text-body-sm text-on-surface-variant"
+            data-design-text-token="body-sm"
+          >
+            © Kaamelott Réplique — Archive de la Table Ronde
+          </p>
+          <div class="flex items-center gap-gutter-lg">
+            <a
+              href="#mentions"
+              class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
+              data-design-text-token="body-sm"
+              >Mentions légales</a
+            >
+            <a
+              href="#confidentialite"
+              class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
+              data-design-text-token="body-sm"
+              >Confidentialité</a
+            >
           </div>
         </div>
+      </footer>
+    </div>
 
-        <div class="flex flex-col gap-gutter-sm">
-          <span class="font-label text-label-sm text-gold-dark uppercase tracking-widest" data-design-text-token="label-sm">Chroniques de Logres</span>
-          <h1 class="font-display text-display-lg text-primary text-balance" data-design-text-token="display-lg">
-            Les Répliques de la Table Ronde
-          </h1>
-          <p class="font-body text-body-lg text-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
-            Retrouvez les tirades les plus cultes de Kaamelott, classées par chevalier et par Livre, dans leur écrin de parchemin.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-gutter-md">
-          <button id="random-quote-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary border border-secondary rounded-sm font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">casino</span>
-            <span data-design-text-token="label-lg">Citation aléatoire</span>
-          </button>
-
-          <a href="#personnages" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface-container-low text-primary border border-primary rounded-sm font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
-            <span data-design-text-token="label-lg">Par personnage</span>
-          </a>
-        </div>
-
-        <!-- Ornate Live Quote Frame (Style Parchemin) -->
-        <div id="citation-honneur" class="relative bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md">
-          <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 15V1H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-          <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1H15V15" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-          <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1V15H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-          <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M15 1V15H1" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-          <div class="border border-primary rounded-sm p-gutter-md bg-surface flex flex-col gap-gutter-sm">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span class="font-label text-label-sm text-gold-dark uppercase tracking-wider" data-design-text-token="label-sm">Réplique du moment</span>
-              <span id="live-quote-meta" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Perceval · Livre I</span>
-            </div>
-            <blockquote id="live-quote-text" class="font-body text-body-lg text-on-surface italic text-pretty" data-design-text-token="body-lg">
-              « C&#39;est pas faux. »
-            </blockquote>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section: Par Personnage (3-column grid on tablet = 2 balanced rows) -->
-      <section id="personnages" class="px-gutter-lg py-gutter-xl border-b border-secondary">
-        <div class="flex flex-col gap-gutter-xs mb-gutter-lg">
-          <span class="font-label text-label-sm text-gold-dark uppercase tracking-widest" data-design-text-token="label-sm">Par Personnage</span>
-          <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Personnages</h2>
-          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-            Choisissez un chevalier ou un notable pour explorer toutes ses répliques cultes.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-3 gap-gutter-md items-stretch">
-          <a href="#arthur" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change">
-            <div class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm">
-              <div class="border border-primary rounded-sm overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAblJI2h7M_LsJB6LakKWBYv5RhNoY6BJ06_bnkx_vc9LWXpDObftNq2uvQZHBsRx0Nm6ihKtpFCsTzEpiMKjwqccjnVfbPv7VUUIR0gWIffbhXB8zSS2pI91jLO-QN8lR28TpHDKhdrB6cGTLDPPxezFtrmX-d9nava28V2Sk2QK5lQ51TPzfpVxye7QQH4O0H2msrMBvefyo3di6a_3ugqDOG9YVvLhs7gm6P7nScN6iJcMk" alt="Arthur Pendragon" class="w-full aspect-square object-cover">
-              </div>
-            </div>
-            <div class="text-center pb-gutter-xs">
-              <h3 class="font-headline text-headline-sm text-primary group-hover:text-primary-hover" data-design-text-token="headline-sm">Arthur</h3>
-              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">48 répliques</p>
-            </div>
-          </a>
-
-          <a href="#perceval" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change">
-            <div class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm">
-              <div class="border border-primary rounded-sm overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGrz_6YH7TK_gdUzgK-tYl0fB3vB2PY3u7pvM1UQDyPBoYdhWUKwKqCn1crwf_AJsbUrBfQmeqkbcmf7-glqRd7QSQDb-hqDA8d8tuNquLuqAH46mYVU6O3EE8W3_F7A4fi-wCuIXUJVPMH2AGrznhP6mV9RKAGr15c3Y8l7RN8nfaE1RMuqtQNmkFsGvRin04LxZdCIGVefFysxc87y17s3YRDtH9XXdk4q6MCJN0fXOEfmwv" alt="Perceval de Galles" class="w-full aspect-square object-cover">
-              </div>
-            </div>
-            <div class="text-center pb-gutter-xs">
-              <h3 class="font-headline text-headline-sm text-primary group-hover:text-primary-hover" data-design-text-token="headline-sm">Perceval</h3>
-              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">62 répliques</p>
-            </div>
-          </a>
-
-          <a href="#karadoc" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change">
-            <div class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm">
-              <div class="border border-primary rounded-sm overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKnxgkYAQaHyaD-MqC0cNhjaxF2wTj09Ll40OqSY3zVNwFNyK_Jx_myshmfZSE-v3MLa43KzkAkWGMTZFs2XWFDqqUA3MXMKzgNzCACCJsAdE_eXaiX9RORiX5J8YOv9GL_Q-nXww8hHaL_mdOeLk3NA3HrctDPYle887DqvPwgV9CJpFYis6k0_Ztj754J3NwzfsZA5Obp9Nb3RNXPscLtNCUBQn6j4TewrG18PjtI-qF1t0D" alt="Karadoc de Vannes" class="w-full aspect-square object-cover">
-              </div>
-            </div>
-            <div class="text-center pb-gutter-xs">
-              <h3 class="font-headline text-headline-sm text-primary group-hover:text-primary-hover" data-design-text-token="headline-sm">Karadoc</h3>
-              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">41 répliques</p>
-            </div>
-          </a>
-
-          <a href="#leodagan" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change">
-            <div class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm">
-              <div class="border border-primary rounded-sm overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQF7N8yTzGJ2LsjvwXPooU8yqLoHYAF32sQ99t--cA-CepCXED27r7n1AHpkLGsIOiUma-tAOCs5gU3w4THi7CL7e0AApDI6B5gu0ZfGr6LqBOKUXu_UW2IwQtR6m1611N5aieEE3qgnmu8oVcLB_m98GudJ6fR8WZJER9gWWUOn4pQzNQbzbGXnBIpaGZ9M9Sr805Ttp73QFj7Na1E2_BeMSwEHuDOyDllUS0QorQ7abhqouFlQ" alt="Léodagan de Carmélide" class="w-full aspect-square object-cover">
-              </div>
-            </div>
-            <div class="text-center pb-gutter-xs">
-              <h3 class="font-headline text-headline-sm text-primary group-hover:text-primary-hover" data-design-text-token="headline-sm">Léodagan</h3>
-              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">37 répliques</p>
-            </div>
-          </a>
-
-          <a href="#bohort" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change">
-            <div class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm">
-              <div class="border border-primary rounded-sm overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_SX2e3XZXRf1C9PGAj2HxZo8y98GEzsDo_cnFQmeIx1QsI6bvgibJn_Ppkc9PVrFTPiUwhm87HDghniR0lcS5fLZnHmW7QUoSJlbxM4VwWcF1YYpC1PEh1QLNZp_ik1pawn0jgFmG5RHeLO3jInVfOKYgoQ-51KzE9LJxaQaBfrNDaQrkLAbqh32wQb5A2w_23o-RwxEDfCtu9CIsPczG2gVzkIkNIqu-EP16hfXBkL15qdM" alt="Bohort de Gaunes" class="w-full aspect-square object-cover">
-              </div>
-            </div>
-            <div class="text-center pb-gutter-xs">
-              <h3 class="font-headline text-headline-sm text-primary group-hover:text-primary-hover" data-design-text-token="headline-sm">Bohort</h3>
-              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">29 répliques</p>
-            </div>
-          </a>
-
-          <a href="#merlin" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change">
-            <div class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm">
-              <div class="border border-primary rounded-sm overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcFGG5igLciABlJA6ADziFkdslr5-rGfxDzoDOVWYRnMncTR6rbxYN5ZLXUpxtMUDrgScEbhqw-uVV1cwhNcHsDxggA6axuERGUwV1KK-NQ-MGVbhDtufgzwsQk-Z0wkO4KJszQrMlrMy_iWzCtLziVP05q8P7xrNZ4X0gHlqUpQYc-WOzH6634pwPSPSYUfNI0rCH_3rpKVeeTw-FZWWhJA74P0h_aApREFoqj0OFCCpAaYw" alt="Merlin l&#39;Enchanteur" class="w-full aspect-square object-cover">
-              </div>
-            </div>
-            <div class="text-center pb-gutter-xs">
-              <h3 class="font-headline text-headline-sm text-primary group-hover:text-primary-hover" data-design-text-token="headline-sm">Merlin</h3>
-              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">24 répliques</p>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- Section: Cadres de citations cultes -->
-      <section class="px-gutter-lg py-gutter-xl border-b border-secondary">
-        <div class="flex flex-col gap-gutter-xs mb-gutter-lg">
-          <span class="font-label text-label-sm text-gold-dark uppercase tracking-widest" data-design-text-token="label-sm">Sélection du Codex</span>
-          <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Extraits de la Semaine</h2>
-        </div>
-
-        <div class="grid grid-cols-1 gap-gutter-md">
-          <!-- Quote Card 1 -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md flex flex-col">
-            <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 15V1H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-            <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1H15V15" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-            <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1V15H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-            <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M15 1V15H1" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-            <div class="border border-primary rounded-sm p-gutter-md bg-surface flex flex-col gap-gutter-sm">
-              <header class="flex items-center gap-gutter-sm border-b border-secondary pb-gutter-sm">
-                <div class="w-11 h-11 rounded-full border-2 border-secondary p-0.5 bg-surface-container-low shrink-0">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAblJI2h7M_LsJB6LakKWBYv5RhNoY6BJ06_bnkx_vc9LWXpDObftNq2uvQZHBsRx0Nm6ihKtpFCsTzEpiMKjwqccjnVfbPv7VUUIR0gWIffbhXB8zSS2pI91jLO-QN8lR28TpHDKhdrB6cGTLDPPxezFtrmX-d9nava28V2Sk2QK5lQ51TPzfpVxye7QQH4O0H2msrMBvefyo3di6a_3ugqDOG9YVvLhs7gm6P7nScN6iJcMk" alt="Arthur" class="w-full h-full rounded-full object-cover border border-primary">
-                </div>
-                <div>
-                  <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Arthur</h3>
-                  <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Livre I · Couteaux et fourchettes</p>
-                </div>
-              </header>
-              <p class="font-body text-body-md text-on-surface italic text-pretty" data-design-text-token="body-md">
-                « Il commence doucement à me faire chier celui-là ! »
-              </p>
-            </div>
-          </article>
-
-          <!-- Quote Card 2 -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md flex flex-col">
-            <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 15V1H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-            <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1H15V15" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-            <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1V15H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-            <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M15 1V15H1" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-            <div class="border border-primary rounded-sm p-gutter-md bg-surface flex flex-col gap-gutter-sm">
-              <header class="flex items-center gap-gutter-sm border-b border-secondary pb-gutter-sm">
-                <div class="w-11 h-11 rounded-full border-2 border-secondary p-0.5 bg-surface-container-low shrink-0">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKnxgkYAQaHyaD-MqC0cNhjaxF2wTj09Ll40OqSY3zVNwFNyK_Jx_myshmfZSE-v3MLa43KzkAkWGMTZFs2XWFDqqUA3MXMKzgNzCACCJsAdE_eXaiX9RORiX5J8YOv9GL_Q-nXww8hHaL_mdOeLk3NA3HrctDPYle887DqvPwgV9CJpFYis6k0_Ztj754J3NwzfsZA5Obp9Nb3RNXPscLtNCUBQn6j4TewrG18PjtI-qF1t0D" alt="Karadoc" class="w-full h-full rounded-full object-cover border border-primary">
-                </div>
-                <div>
-                  <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Karadoc</h3>
-                  <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Livre I · Le Pain</p>
-                </div>
-              </header>
-              <p class="font-body text-body-md text-on-surface italic text-pretty" data-design-text-token="body-md">
-                « Ce pain-là, il est cuit trop vite dans un four trop chaud : la mie n&#39;a pas le temps de se faire. C&#39;est de la merde. »
-              </p>
-            </div>
-          </article>
-
-          <!-- Quote Card 3 -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-md flex flex-col">
-            <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 15V1H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-            <svg aria-hidden="true" class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1H15V15" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="3.5" r="1.5" fill="#C5A059"></circle></svg>
-            <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M1 1V15H15" stroke="currentColor" stroke-width="1.5"></path><circle cx="3.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-            <svg aria-hidden="true" class="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4 text-primary" viewBox="0 0 16 16" fill="none"><path d="M15 1V15H1" stroke="currentColor" stroke-width="1.5"></path><circle cx="12.5" cy="12.5" r="1.5" fill="#C5A059"></circle></svg>
-            <div class="border border-primary rounded-sm p-gutter-md bg-surface flex flex-col gap-gutter-sm">
-              <header class="flex items-center gap-gutter-sm border-b border-secondary pb-gutter-sm">
-                <div class="w-11 h-11 rounded-full border-2 border-secondary p-0.5 bg-surface-container-low shrink-0">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGrz_6YH7TK_gdUzgK-tYl0fB3vB2PY3u7pvM1UQDyPBoYdhWUKwKqCn1crwf_AJsbUrBfQmeqkbcmf7-glqRd7QSQDb-hqDA8d8tuNquLuqAH46mYVU6O3EE8W3_F7A4fi-wCuIXUJVPMH2AGrznhP6mV9RKAGr15c3Y8l7RN8nfaE1RMuqtQNmkFsGvRin04LxZdCIGVefFysxc87y17s3YRDtH9XXdk4q6MCJN0fXOEfmwv" alt="Perceval" class="w-full h-full rounded-full object-cover border border-primary">
-                </div>
-                <div>
-                  <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Perceval</h3>
-                  <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Livre I · Ambidextrie</p>
-                </div>
-              </header>
-              <p class="font-body text-body-md text-on-surface italic text-pretty" data-design-text-token="body-md">
-                « Faut arrêter ces conneries de nord et de sud ! Suivant comment on est tourné, ça change tout ! »
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Section: Par Livre (3-column grid on tablet matching Figma Tablette 3x2) -->
-      <section id="livres" class="px-gutter-lg py-gutter-xl">
-        <div class="flex flex-col gap-gutter-xs mb-gutter-lg">
-          <span class="font-label text-label-sm text-gold-dark uppercase tracking-widest" data-design-text-token="label-sm">Par Livre</span>
-          <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Les Six Livres</h2>
-          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-            Parcourez les répliques saison par saison.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-3 gap-gutter-md items-stretch">
-          <a href="#livre-1" class="h-full bg-surface-container-low border border-secondary rounded-sm p-gutter-md flex flex-col items-center justify-center gap-gutter-xs hover:border-primary transition-colors duration-state-change text-center">
-            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">menu_book</span>
-            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Livre I</h3>
-            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">100 épisodes</p>
-          </a>
-          <a href="#livre-2" class="h-full bg-surface-container-low border border-secondary rounded-sm p-gutter-md flex flex-col items-center justify-center gap-gutter-xs hover:border-primary transition-colors duration-state-change text-center">
-            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">menu_book</span>
-            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Livre II</h3>
-            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">100 épisodes</p>
-          </a>
-          <a href="#livre-3" class="h-full bg-surface-container-low border border-secondary rounded-sm p-gutter-md flex flex-col items-center justify-center gap-gutter-xs hover:border-primary transition-colors duration-state-change text-center">
-            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">menu_book</span>
-            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Livre III</h3>
-            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">100 épisodes</p>
-          </a>
-          <a href="#livre-4" class="h-full bg-surface-container-low border border-secondary rounded-sm p-gutter-md flex flex-col items-center justify-center gap-gutter-xs hover:border-primary transition-colors duration-state-change text-center">
-            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">menu_book</span>
-            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Livre IV</h3>
-            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">100 épisodes</p>
-          </a>
-          <a href="#livre-5" class="h-full bg-surface-container-low border border-secondary rounded-sm p-gutter-md flex flex-col items-center justify-center gap-gutter-xs hover:border-primary transition-colors duration-state-change text-center">
-            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">menu_book</span>
-            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Livre V</h3>
-            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">50 épisodes</p>
-          </a>
-          <a href="#livre-6" class="h-full bg-surface-container-low border border-secondary rounded-sm p-gutter-md flex flex-col items-center justify-center gap-gutter-xs hover:border-primary transition-colors duration-state-change text-center">
-            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">menu_book</span>
-            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Livre VI</h3>
-            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">9 épisodes</p>
-          </a>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-secondary bg-surface-container">
-      <div class="px-gutter-lg py-gutter-lg flex items-center justify-between gap-gutter-md">
-        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
-          © Kaamelott Réplique — Archive de la Table Ronde
-        </p>
-        <div class="flex items-center gap-gutter-lg">
-          <a href="#mentions" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-sm">Mentions légales</a>
-          <a href="#confidentialite" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-sm">Confidentialité</a>
-        </div>
-      </div>
-    </footer>
-
-  </div>
-
-  <script>
-    (function () {
-      const menuBtn = document.getElementById("tablet-menu-btn");
-      const nav = document.getElementById("tablet-nav");
-      if (menuBtn && nav) {
-        menuBtn.addEventListener("click", function () {
-          const isHidden = nav.classList.contains("hidden");
-          nav.classList.toggle("hidden", !isHidden);
-          nav.classList.toggle("flex", isHidden);
-          menuBtn.setAttribute("aria-expanded", String(isHidden));
-        });
-      }
-
-      const quotes = [
-        { text: "« C'est pas faux. »", meta: "Perceval · Livre I" },
-        { text: "« Le gras, c'est la vie. »", meta: "Karadoc · Livre II" },
-        { text: "« On en a gros ! »", meta: "Perceval · Livre III" },
-        { text: "« Sire, on vous envoie le pâté ? »", meta: "Léodagan · Livre I" },
-        { text: "« J'apprécie les fruits au sirop. »", meta: "Bohort · Livre II" }
-      ];
-      let index = 0;
-      const btn = document.getElementById("random-quote-btn");
-      const textEl = document.getElementById("live-quote-text");
-      const metaEl = document.getElementById("live-quote-meta");
-      if (btn && textEl && metaEl) {
-        btn.addEventListener("click", function () {
-          index = (index + 1) % quotes.length;
-          textEl.textContent = quotes[index].text;
-          metaEl.textContent = quotes[index].meta;
-        });
-      }
-    })();
-  </script>
-
-
-</body></html>
+    <script>
+      (function () {
+        const quotes = [
+          { text: "« C'est pas faux. »", meta: "Perceval · Livre I" },
+          { text: "« Le gras, c'est la vie. »", meta: "Karadoc · Livre II" },
+          { text: "« On en a gros ! »", meta: "Perceval · Livre III" },
+          {
+            text: "« Sire, on vous envoie le pâté ? »",
+            meta: "Léodagan · Livre I",
+          },
+          {
+            text: "« J'apprécie les fruits au sirop. »",
+            meta: "Bohort · Livre II",
+          },
+        ];
+        let index = 0;
+        const btn = document.getElementById("random-quote-btn");
+        const textEl = document.getElementById("live-quote-text");
+        const metaEl = document.getElementById("live-quote-meta");
+        if (btn && textEl && metaEl) {
+          btn.addEventListener("click", function () {
+            index = (index + 1) % quotes.length;
+            textEl.textContent = quotes[index].text;
+            metaEl.textContent = quotes[index].meta;
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

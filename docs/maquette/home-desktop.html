@@ -103,7 +103,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <nav aria-label="Navigation principale" class="flex items-center gap-gutter-xl">
           <a href="#personnages" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Par Personnage</a>
           <a href="#livres" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Par Livre</a>
-          <a href="#citation-honneur" class="font-label text-label-lg text-primary border-b border-secondary pb-gutter-xs" data-design-text-token="label-lg">Aléatoire</a>
+          
         </nav>
       </div>
     </header>
@@ -129,14 +129,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="flex flex-wrap items-center gap-gutter-md">
               <!-- COMPONENT: button-with-icon -->
-              <button id="random-quote-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary border border-secondary rounded-sm font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
-                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">casino</span>
-                <span data-design-text-token="label-lg">Citation aléatoire</span>
-              </button>
+              <a href="#personnages" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary border border-secondary rounded-sm font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">groups</span>
+                <span data-design-text-token="label-lg">Par personnage</span>
+              </a>
 
               <!-- COMPONENT: button-secondary -->
-              <a href="#personnages" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface-container-low text-primary border border-primary rounded-sm font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
-                <span data-design-text-token="label-lg">Par personnage</span>
+              <a href="#livres" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface-container-low text-primary border border-primary rounded-sm font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-lg">Par livre</span>
               </a>
             </div>
           </div>
@@ -145,7 +146,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="lg:col-span-6 flex flex-col gap-gutter-md">
             <div class="bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm">
               <div class="border border-primary rounded-sm overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB49L4sH419Zv3zpj6iTuWmDI1zRWfhmmM3iLWS43Nv8QcL-T5X2CECOqrqBNjUPqwB34dUbVZjpfyQf-etifZJQDinUSXydGU5dSrDvGVNKpNt6Mf20lZEVBwDllFKAB0cfAamwJRiyB-BgxXpeuqR_njR_TSszEOhXYEepoMAqC07yIB0Zxu1NaMtid52AnJQx_4R9qkI0jkpbi98YV-QBrMq_SM6OiGZ2HAfaeb2HJAl8ZQ50yIzhUA" alt="La Table Ronde de Kaamelott éclairée à la bougie" class="w-full h-72 object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZU2KqJCBvsSzD2JXbyzF0X5dagGH1BEluZArMaIJMy2nAfZ9rdrj53RYHU6LaQD2qkTV3kKmE9uRxBZauoZQrn2oiiIniCFFqrLHGQDn0fK9gdDvHa0HpndzOtFd7tjpQMOp8ELK_yRt21sqxQ6VXvhS4PboQeb6AqDsaxO9AIRBWGw1Q4UNhyBXxaz3snSDLBsdxIXcWNxMiFffhYRRuH9KUZKgtUUkznFV3Io0OtsMbfkJjezh4hgc" alt="La Table Ronde de Kaamelott éclairée à la bougie" class="w-full h-72 object-cover">
               </div>
             </div>
 
@@ -187,7 +188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#arthur" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change">
             <div class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm">
               <div class="border border-primary rounded-sm overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2KselzVlS8jvGujJnkj679usUHXDSU6sGxJJAIMNogdgEtoXYOsCHjX587VfShUX4qLYgQgST-8hhbYO-MpQ96lAhpJpFOx_MJlNjxB6I21_bYzbdugUQ5Ey1Ecx9-MoDDP6GJZ9mNGMd85DQxUqf0zQpfKJ_ccPhWOeMtkYP8C2YZjllJZgJd0nMnYuVSVwO631lY33BI5j_-kIjEIjZb-xCC1-DZ5BIe78fycF5RKShVUA" alt="Arthur Pendragon" class="w-full aspect-square object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8BZBq8AqODOnnVjugka3NEKb3qC2mzNrBkI9k0BjwvWkm4TXe1EGMMX9C264253RG_j_2_Heqj28ew_KRY9jOEojihinv1NoW-Rt4IN1y7eBcKCFApAlAcxAfTTPwfBbrwXbAoIZDmpL6H1LBRNPeYjRLtysm1vjuM0eEGtNlndr5thOxnK7IGGSoefSh6DQ5Vgowq5kZ3eEiRQc7GlHYGALaeLPjDqoDtZtjVqr-tKCZoFE" alt="Arthur Pendragon" class="w-full aspect-square object-cover">
               </div>
             </div>
             <div class="text-center pb-gutter-xs">
@@ -200,7 +201,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#perceval" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change">
             <div class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm">
               <div class="border border-primary rounded-sm overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGrz_6YH7TK_gdUzgK-tYl0fB3vB2PY3u7pvM1UQDyPBoYdhWUKwKqCn1crwf_AJsbUrBfQmeqkbcmf7-glqRd7QSQDb-hqDA8d8tuNquLuqAH46mYVU6O3EE8W3_F7A4fi-wCuIXUJVPMH2AGrznhP6mV9RKAGr15c3Y8l7RN8nfaE1RMuqtQNmkFsGvRin04LxZdCIGVefFysxc87y17s3YRDtH9XXdk4q6MCJN0fXOEfmwv" alt="Perceval de Galles" class="w-full aspect-square object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBj3VHFWXuYsUfLQtTr_e4F8e5lSmfG6Mc_QLg0hkYQcGBMatfWM-FHRIawCBAj5-KhcPeLLha3cdDcffuAR5-sJxj6EwkprbeuyoWbKPhBDJMwQod2A0EboG08iTPJnkrVAfB6bG6Mmq3Az-mkTdVyJAjkWKskNfgXl7hyPzeJxBlbYazLlqioSZy5BjR39iqVh7eKwLT9f4iEeyRCBQgrcnJ6UJqQZS7-abfN8eFHu2mGxJKA" alt="Perceval de Galles" class="w-full aspect-square object-cover">
               </div>
             </div>
             <div class="text-center pb-gutter-xs">
@@ -213,7 +214,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#karadoc" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change">
             <div class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm">
               <div class="border border-primary rounded-sm overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrARkZc_j2RF5sSBKqG123ppXVv96JMJA9Qq-LS_HEl8TTUwKpCGJJwZHfZ4WWvYSAwr9PwtI6ZRcGNkcUY5I9aWqQA60OehFAiHsiHY4nRo6ua8IsAuh9tj9zaljVFSLjN7O7QPPGWTP60fHtiI3T285dCknlvIEcre0rpMnG3JyjwdvsjWyEJwD3gG9cS_FIaRG_bG2dQZCEnuOReYzFUo8DllRvX66cW5WOqokL2TS5fWS5FW" alt="Karadoc de Vannes" class="w-full aspect-square object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbCgG9d2ahTsAVyxaovO_X0x1cktTOqOgwmReb2MPoJL6nEvN8ZF_SjNnX2rvUGfVSoHp3qDwuaHKwlsZLRO1dLySgd_h7McSS91iuN0SDsjz_7-NSi9X94xd90IE2rQGZ6kIji-8NY5wp7x4rV92_2O3HYMhJ39bgwoPnS-nYBLPBZRH8IPlCZ1iTnZ8PZfXOpTBkSMc1vYrHJlGQCGsT9c7oD6jF6Axijnzs_y3UmBTNX67N" alt="Karadoc de Vannes" class="w-full aspect-square object-cover">
               </div>
             </div>
             <div class="text-center pb-gutter-xs">
@@ -226,7 +227,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#leodagan" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change">
             <div class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm">
               <div class="border border-primary rounded-sm overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQF7N8yTzGJ2LsjvwXPooU8yqLoHYAF32sQ99t--cA-CepCXED27r7n1AHpkLGsIOiUma-tAOCs5gU3w4THi7CL7e0AApDI6B5gu0ZfGr6LqBOKUXu_UW2IwQtR6m1611N5aieEE3qgnmu8oVcLB_m98GudJ6fR8WZJER9gWWUOn4pQzNQbzbGXnBIpaGZ9M9Sr805Ttp73QFj7Na1E2_BeMSwEHuDOyDllUS0QorQ7abhqouFlQ" alt="Léodagan de Carmélide" class="w-full aspect-square object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYcg-ltP_YRSVkYuTOvUWJ6PODMx6PTRQsgkNQ4R2HorepnPZcVXOmU-FzyV4cwLTONUThWNCqSY-AZnuj6Ucbv-TpAXJooPWPk42BfZmLulDqsnoLLGdPJPTXoM7L0xGNX2YegntznYiJwNasPMb-6QEd3KWQYJmCcRcmU_2yfaeoKr-eJEGTiPvBliVOMdNA19BfqRI9VYlcSZyFDXItuwIbBhxTI6Tjovabt1tNbh9A5lRetw" alt="Léodagan de Carmélide" class="w-full aspect-square object-cover">
               </div>
             </div>
             <div class="text-center pb-gutter-xs">
@@ -239,7 +240,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#bohort" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change">
             <div class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm">
               <div class="border border-primary rounded-sm overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_SX2e3XZXRf1C9PGAj2HxZo8y98GEzsDo_cnFQmeIx1QsI6bvgibJn_Ppkc9PVrFTPiUwhm87HDghniR0lcS5fLZnHmW7QUoSJlbxM4VwWcF1YYpC1PEh1QLNZp_ik1pawn0jgFmG5RHeLO3jInVfOKYgoQ-51KzE9LJxaQaBfrNDaQrkLAbqh32wQb5A2w_23o-RwxEDfCtu9CIsPczG2gVzkIkNIqu-EP16hfXBkL15qdM" alt="Bohort de Gaunes" class="w-full aspect-square object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCz3lm2n_4b1D5Y6Vv5qYvn9FPYLvJRrXaQ96BWplx5nf3qjQ-xz4LuEXvWcn8V5rqUY96YCINk-2i-dkGHb9xUQLdIfr0Lc-Z9qMtt0qK3PVhJHj8TgYjwYLfta38-eb9ivCR54QaHMdRMGTOydnLlHywdwIW3Pg9lhyyjF1QS1MkCur8p5OlgsBMyZEjS7BiCQXE8Mvb9xH-6QPKi_KmpEyLSDuQA8ghgCOEQbUmmWNn9QCw" alt="Bohort de Gaunes" class="w-full aspect-square object-cover">
               </div>
             </div>
             <div class="text-center pb-gutter-xs">
@@ -252,7 +253,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#merlin" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container-low border-2 border-secondary rounded-sm p-gutter-sm flex flex-col items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change">
             <div class="relative w-full p-gutter-xs bg-surface border-2 border-secondary rounded-sm">
               <div class="border border-primary rounded-sm overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcFGG5igLciABlJA6ADziFkdslr5-rGfxDzoDOVWYRnMncTR6rbxYN5ZLXUpxtMUDrgScEbhqw-uVV1cwhNcHsDxggA6axuERGUwV1KK-NQ-MGVbhDtufgzwsQk-Z0wkO4KJszQrMlrMy_iWzCtLziVP05q8P7xrNZ4X0gHlqUpQYc-WOzH6634pwPSPSYUfNI0rCH_3rpKVeeTw-FZWWhJA74P0h_aApREFoqj0OFCCpAaYw" alt="Merlin l&#39;Enchanteur" class="w-full aspect-square object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdx8xEJzBxR-KmfF6-8DcOfXMa3av7I3QRjOtYUMKv-jIp9CMFvM837wlMNSWfGjJOsgXhzfV7tUpbhxdOthtS7Hx-Kxduf9Ad6mJJwf_tiJjmx1mXXz99E8qGp_nr5T-1mhG-qOTzPCtLwxx00hukec7J3QkSr7zk4eTzW_lK8A9YErWrWDKH9ScjHKuanybwRoH5qxgtC6tim6sP8mP_m3QQwDsbMfv-u0-Cl2QQZADB5ZM" alt="Merlin l&#39;Enchanteur" class="w-full aspect-square object-cover">
               </div>
             </div>
             <div class="text-center pb-gutter-xs">
@@ -280,7 +281,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col gap-gutter-md">
               <header class="flex items-center gap-gutter-sm border-b border-secondary pb-gutter-sm">
                 <div class="w-11 h-11 rounded-full border-2 border-secondary p-0.5 bg-surface-container-low shrink-0">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2KselzVlS8jvGujJnkj679usUHXDSU6sGxJJAIMNogdgEtoXYOsCHjX587VfShUX4qLYgQgST-8hhbYO-MpQ96lAhpJpFOx_MJlNjxB6I21_bYzbdugUQ5Ey1Ecx9-MoDDP6GJZ9mNGMd85DQxUqf0zQpfKJ_ccPhWOeMtkYP8C2YZjllJZgJd0nMnYuVSVwO631lY33BI5j_-kIjEIjZb-xCC1-DZ5BIe78fycF5RKShVUA" alt="Arthur" class="w-full h-full rounded-full object-cover border border-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8BZBq8AqODOnnVjugka3NEKb3qC2mzNrBkI9k0BjwvWkm4TXe1EGMMX9C264253RG_j_2_Heqj28ew_KRY9jOEojihinv1NoW-Rt4IN1y7eBcKCFApAlAcxAfTTPwfBbrwXbAoIZDmpL6H1LBRNPeYjRLtysm1vjuM0eEGtNlndr5thOxnK7IGGSoefSh6DQ5Vgowq5kZ3eEiRQc7GlHYGALaeLPjDqoDtZtjVqr-tKCZoFE" alt="Arthur" class="w-full h-full rounded-full object-cover border border-primary">
                 </div>
                 <div>
                   <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Arthur</h3>
@@ -302,7 +303,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col gap-gutter-md">
               <header class="flex items-center gap-gutter-sm border-b border-secondary pb-gutter-sm">
                 <div class="w-11 h-11 rounded-full border-2 border-secondary p-0.5 bg-surface-container-low shrink-0">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrARkZc_j2RF5sSBKqG123ppXVv96JMJA9Qq-LS_HEl8TTUwKpCGJJwZHfZ4WWvYSAwr9PwtI6ZRcGNkcUY5I9aWqQA60OehFAiHsiHY4nRo6ua8IsAuh9tj9zaljVFSLjN7O7QPPGWTP60fHtiI3T285dCknlvIEcre0rpMnG3JyjwdvsjWyEJwD3gG9cS_FIaRG_bG2dQZCEnuOReYzFUo8DllRvX66cW5WOqokL2TS5fWS5FW" alt="Karadoc" class="w-full h-full rounded-full object-cover border border-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbCgG9d2ahTsAVyxaovO_X0x1cktTOqOgwmReb2MPoJL6nEvN8ZF_SjNnX2rvUGfVSoHp3qDwuaHKwlsZLRO1dLySgd_h7McSS91iuN0SDsjz_7-NSi9X94xd90IE2rQGZ6kIji-8NY5wp7x4rV92_2O3HYMhJ39bgwoPnS-nYBLPBZRH8IPlCZ1iTnZ8PZfXOpTBkSMc1vYrHJlGQCGsT9c7oD6jF6Axijnzs_y3UmBTNX67N" alt="Karadoc" class="w-full h-full rounded-full object-cover border border-primary">
                 </div>
                 <div>
                   <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Karadoc</h3>
@@ -324,7 +325,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex-1 border border-primary rounded-sm p-gutter-md bg-surface flex flex-col gap-gutter-md">
               <header class="flex items-center gap-gutter-sm border-b border-secondary pb-gutter-sm">
                 <div class="w-11 h-11 rounded-full border-2 border-secondary p-0.5 bg-surface-container-low shrink-0">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGrz_6YH7TK_gdUzgK-tYl0fB3vB2PY3u7pvM1UQDyPBoYdhWUKwKqCn1crwf_AJsbUrBfQmeqkbcmf7-glqRd7QSQDb-hqDA8d8tuNquLuqAH46mYVU6O3EE8W3_F7A4fi-wCuIXUJVPMH2AGrznhP6mV9RKAGr15c3Y8l7RN8nfaE1RMuqtQNmkFsGvRin04LxZdCIGVefFysxc87y17s3YRDtH9XXdk4q6MCJN0fXOEfmwv" alt="Perceval" class="w-full h-full rounded-full object-cover border border-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBj3VHFWXuYsUfLQtTr_e4F8e5lSmfG6Mc_QLg0hkYQcGBMatfWM-FHRIawCBAj5-KhcPeLLha3cdDcffuAR5-sJxj6EwkprbeuyoWbKPhBDJMwQod2A0EboG08iTPJnkrVAfB6bG6Mmq3Az-mkTdVyJAjkWKskNfgXl7hyPzeJxBlbYazLlqioSZy5BjR39iqVh7eKwLT9f4iEeyRCBQgrcnJ6UJqQZS7-abfN8eFHu2mGxJKA" alt="Perceval" class="w-full h-full rounded-full object-cover border border-primary">
                 </div>
                 <div>
                   <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Perceval</h3>

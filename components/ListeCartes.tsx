@@ -8,7 +8,7 @@ export default function ListeCartes({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const element = list.current;
     if (!element) return;
-    const names = element.querySelectorAll("h2");
+    const names = element.querySelectorAll("h2, h3");
     function alignNames() {
       const height = Math.max(0, ...Array.from(names, name => name.getBoundingClientRect().height));
       element?.style.setProperty("--name-height", `${height}px`);

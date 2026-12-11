@@ -202,3 +202,197 @@ Les trois maquettes HTML, le cahier des charges, le récapitulatif et le prototy
 - [ ] Simuler le chargement lent, la liste vide, un personnage introuvable, une erreur HTTP, un `status: 0` et un JSON mal formé. Vérifier la reprise après erreur et la réutilisation du cache par personnage.
 - [ ] Tester le parcours carte → fiche → listing avec `Tab` et `Entrée`, le focus visible et le retour au toucher sur un téléphone. Vérifier la hiérarchie des titres, les contrastes et les métadonnées de la fiche.
 - [ ] Exécuter `npm run lint` et `npm run build`, puis relever les scores Lighthouse mobile et EcoIndex sur la version compilée.
+
+## Entrée 6 — Parcours par livre et accueil (V1)
+
+### 6 — Liste des livres (V1)
+
+#### 1. Spécification
+
+La spécification s’appuie sur le [cahier des charges](cahier-des-charges.md), la [charte graphique](maquette/charte%20grahique.md) et les maquettes relevées ci-dessous.
+
+**Objectif.** Depuis le lien « Livre » de la navigation, la page `/livre` présente les six livres de Kaamelott dans l’ordre I à VI. L’en-tête « Livres » indique que les répliques sont classées par livre et par personnage. Chaque carte présente le numéro en chiffres romains dans un médaillon, le titre du livre et le nombre de répliques disponibles dans l’API. Toute la carte ouvre la fiche correspondante, de `/livre/1` à `/livre/6`.
+
+**Comportement responsive**
+
+| Format                           | Disposition                                                                         | Maquette                                                                     |
+| -------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Mobile, moins de 768 px          | Deux cartes par ligne et navigation repliable.                                      | [Maquette mobile](maquette/livre-mobile.html)                                |
+| Tablette, de 768 à 1 023 px      | Trois cartes par ligne et navigation repliable, conformément au cahier des charges. | [Maquette tablette](maquette/livres-tablette.html), qui montre deux colonnes |
+| Ordinateur, à partir de 1 024 px | Six cartes sur une ligne et liens visibles dans l’en-tête.                          | [Maquette ordinateur](maquette/livres-desktop.html)                          |
+
+**Contraintes**
+
+- Utiliser le layout commun et Tailwind CSS v4 en mobile-first, avec une liste Flexbox et retour à la ligne. Créer une carte de livre réutilisable dans la section « Les Six Livres » de l’accueil. Garder des cartes de hauteur cohérente au sein d’une rangée.
+- Reprendre le double cadre doré et bordeaux, le fond parchemin et les médaillons des maquettes. Les titres utilisent Uncial Antiqua et les libellés, Lora. Le médaillon identifie le livre même si le visuel local prévu par le cahier des charges est indisponible. Intégrer les visuels de chaque livre quand ils sont fournis dans `public/`.
+- Garder le catalogue typé des six livres dans `lib/`. Calculer les compteurs côté serveur à partir de `GET /all`, en regroupant les répliques validées d’après `infos.saison`. Réutiliser la conversion de saison en numéro de livre et mettre en cache les données validées avec le profil `hours`. Compter uniquement les répliques rattachées à un livre reconnu.
+- Afficher « 0 répliques » si le résultat valide ne contient aucune réplique pour le livre. Si l’API est indisponible ou renvoie une réponse invalide, garder les six liens accessibles, signaler que les compteurs sont indisponibles et permettre un nouvel essai. Les années et totaux d’épisodes des maquettes sont à afficher seulement après vérification sur une source qui couvre l’ensemble des épisodes.
+- Donner à la page un titre et une description propres. Utiliser un `h1`, une liste sémantique et un lien par carte. Le titre du livre donne son nom accessible au lien. Le médaillon répète le numéro du titre et peut être masqué aux technologies d’assistance. Garder un focus visible au clavier.
+
+**Critères d’acceptation**
+
+- La navigation « Livre » ouvre `/livre`. La liste affiche les six livres une seule fois, toujours dans l’ordre I à VI. Chaque carte porte l’URL numérique correcte et l’ouverture de la fiche se vérifie dès que la route de détail est disponible.
+- La disposition tient à 320 px et passe de deux à trois, puis à six cartes par ligne aux seuils prévus. Titres, médaillons et compteurs restent lisibles à 200 % de zoom et sans défilement horizontal de 320 à 1 920 px.
+- Les compteurs correspondent aux répliques validées par livre et leur libellé est au singulier pour une seule réplique. Un livre reste consultable depuis le listing quand ses données de comptage sont indisponibles.
+
+#### 2. Prompt
+
+Demande utilisée pour préparer cette entrée.
+
+> A présent rédige dans AI_LOG.md l'étape 6 qui est la création de la page Livre contenant la liste des livres disponibles. Maquette : livre-desktop.html, livre-tablette.html, livre-mobile.html
+
+> j'ai mis à jour la maquette livre-mobile.html
+
+> a présent fait le code en suivant cette étape 6 présent dans AI_LOG.md
+
+#### 3. Analyse du résultat
+
+La liste a été intégrée dans la copie de travail.
+
+| Élément observé                                                                                                                                         | Décision                                                                                         | Justification                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| La maquette mobile présente l’en-tête « Livres » et six cartes du Livre I au Livre VI sur deux colonnes.                                                | Reprendre cette disposition, les médaillons en chiffres romains et le double cadre.              | La maquette dédiée fournit la référence visuelle du catalogue à moins de 768 px.                    |
+| La maquette tablette affiche deux colonnes. Le cahier des charges prévoit une disposition 2/3/6.                                                        | Afficher trois colonnes dès 768 px et six dès 1 024 px.                                          | Les seuils et le nombre de cartes suivent les exigences de la V1.                                   |
+| Les cartes des maquettes pointent vers des ancres et présentent des chiffres d’exemple.                                                                 | Générer les liens numériques et calculer les compteurs à partir des répliques de l’API.          | Le numéro identifie la fiche et les compteurs reflètent les données consultables.                   |
+| La navigation du projet EPSI contient déjà le lien « Livre » vers `/livre`. L’arborescence consultée ne contient pas encore la route.                   | Créer la page de listing à cette adresse. Préparer les liens des cartes vers les futures fiches. | Le parcours part de la navigation existante. Les répliques par livre relèvent de la page de détail. |
+| Le cahier des charges prévoit des visuels fournis séparément. Le dossier `public/` du projet EPSI ne contient pas les six visuels lors de la relecture. | Reprendre les médaillons numérotés des maquettes pour garder les cartes identifiables.           | Les cartes disposent dès le départ d’un repère visuel stable par livre.                             |
+
+#### 4. Vérification
+
+La page réutilise le même composant de liste que la section « Les Six Livres » de l’accueil. Les six cartes sont visibles pendant le chargement et restent accessibles si la récupération des compteurs échoue. Le service calcule les compteurs d’après les données validées de `GET /all`, avec le convertisseur de saisons des fiches personnage.
+
+Les contrôles suivants combinent les essais effectués et les vérifications encore à mener.
+
+- [ ] Vérifier les dispositions à 320, 767, 768, 1 023, 1 024, 1 280 et 1 920 px, puis la lisibilité à 200 % de zoom et l’absence de défilement horizontal.
+- [ ] Vérifier les six titres, leur ordre, les médaillons et les liens depuis la navigation et les cartes. Parcourir le listing avec `Tab` et `Entrée`, puis tester l’ouverture d’une fiche sur téléphone lorsque la route de détail est disponible.
+- [ ] Comparer les compteurs au regroupement des répliques de `GET /all`. Tester le singulier, un livre sans répliques, une réponse invalide et une erreur réseau. Vérifier la reprise après erreur et la réutilisation du cache.
+- [x] Exécuter `npm run lint` et `npm run build` sur la copie de travail.
+- [ ] Relever les scores Lighthouse mobile et EcoIndex sur la version compilée.
+
+**Résultats d’intégration.** En production locale, Chrome a affiché deux cartes à 320 et 767 px, trois à 768 et 1 023 px, puis six à 1 024, 1 280 et 1 920 px. Les rangées ont gardé une hauteur cohérente et la page n’a pas débordé horizontalement aux largeurs testées, y compris à 160 px de largeur utile.
+
+Le service simulé a permis de vérifier les compteurs au singulier et au pluriel, les livres à zéro réplique, l’exclusion des saisons non reconnues, les erreurs HTTP et API, le nouvel essai et le cache. Les six adresses des fiches, le focus au clavier et la réutilisation des cartes sur l’accueil ont été contrôlés.
+
+La résolution DNS de l’API distante a échoué depuis cet environnement. Les compteurs réels, la navigation jusqu’aux fiches de détail, le zoom natif à 200 %, le contrôle tactile et les audits restent à vérifier.
+
+La vérification sur une copie du dépôt EPSI a aussi nécessité de corriger un conflit de noms dans un ancien composant de listing, de calculer en cache l’année du pied de page et d’échapper les apostrophes signalées par le lint. Ces corrections sont comprises dans le patch.
+
+### 7 — Fiche livre (V1)
+
+#### 1. Spécification
+
+La fiche prolonge la liste des livres et applique le [cahier des charges](cahier-des-charges.md) et la [charte graphique](maquette/charte%20grahique.md).
+
+**Objectif.** Sur `/livre/[numero]`, afficher le titre du livre sélectionné et toutes les répliques que l’API lui associe. Grouper les répliques par personnage et trier les groupes par ordre alphabétique français, en tenant compte des accents. À l’intérieur d’un groupe, conserver l’ordre renvoyé par l’API. Le bandeau affiche le nombre de personnages identifiés et le nombre total de répliques. Chaque groupe présente le portrait, le nom du personnage et son nombre de répliques. Le lien « Tous les livres » retourne à `/livre`.
+
+**Comportement responsive**
+
+| Format                           | Disposition                                                                                                                                         | Maquette                                                  |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Mobile, moins de 768 px          | Bandeau empilé, retour sous les compteurs, portraits ronds de 48 px et une carte de réplique par ligne.                                             | [Maquette mobile](maquette/livre-detail-mobile.html)      |
+| Tablette, de 768 à 1 023 px      | Retour à droite du bandeau, portraits ronds de 56 px et deux cartes par ligne dans chaque groupe.                                                   | [Maquette tablette](maquette/livre-detail-tablette.html)  |
+| Ordinateur, à partir de 1 024 px | Bandeau et groupes centrés dans la largeur du layout commun, portraits ronds de 64 px et deux cartes par ligne avec les espacements de la maquette. | [Maquette ordinateur](maquette/livre-detail-desktop.html) |
+
+**Contraintes**
+
+- Utiliser le catalogue typé existant pour accepter uniquement les numéros de 1 à 6 et produire le titre en chiffres romains. Charger les répliques côté serveur avec `GET /all/livre/:livre`. Réutiliser la validation dans `lib/repliques.ts` et mettre en cache le résultat validé par numéro de livre avec le profil `hours`. Conserver le regroupement et les compteurs à partir des données effectivement affichées. [Documentation de l’API Kaamelott](https://github.com/sin0light/api-kaamelott/blob/master/README.md)
+- Réutiliser `PersonnagePortrait` avec un rendu en médaillon. Construire l’URL depuis le nom fourni par l’API en préservant les espaces, accents et apostrophes. Prévoir un visuel de remplacement dans le même cadre quand le portrait manque. Regrouper les répliques sans personnage identifié sous « Personnage non renseigné », après les groupes nommés. Ces répliques entrent dans le total, tandis que le compteur de personnages compte les personnages identifiés.
+- Réutiliser `CarteReplique` pour le double cadre, le texte entre guillemets, l’épisode, le livre et le dépliage « Voir plus » des textes longs. Garder la citation intégrale accessible. Disposer les cartes avec Flexbox et retour à la ligne, en Tailwind CSS v4 et selon la charte du projet.
+- Donner à la fiche un titre et une description propres via `generateMetadata`. Rendre le titre `h1`, les titres de groupe `h2`, les citations et le lien de retour côté serveur. Assurer un focus visible sur le lien, le dépliage et l’action de reprise.
+- Prévoir quatre états : chargement, livre valide sans répliques, adresse de livre invalide ou introuvable, et erreur de récupération. En cas d’erreur HTTP ou de réponse API invalide, afficher une action « Réessayer » et conserver le retour vers la liste.
+
+**Critères d’acceptation**
+
+- Depuis une carte du catalogue et par accès direct à `/livre/1` jusqu’à `/livre/6`, la fiche affiche le livre attendu. Une adresse hors catalogue aboutit à l’état « Livre introuvable ».
+- Chaque réplique validée du livre apparaît une fois dans son groupe. Les groupes sont triés alphabétiquement et les compteurs du bandeau et des groupes correspondent au contenu. Les répliques avec métadonnées manquantes restent lisibles.
+- Les cartes suivent la disposition 1/2/2. Le parcours du catalogue à la fiche et le retour sont utilisables au clavier et au toucher. La page reste lisible à 200 % de zoom, sans débordement horizontal entre 320 et 1 920 px.
+
+#### 2. Prompt
+
+Demande utilisée pour préparer cette entrée.
+
+> Bien a présent rédaction de l'étape 6 dans AI_LOG.md
+>
+> il s'agit de la page livre détail qui répertorie tous les répliques présent dans ce livre trié par personnage.
+>
+> reprend les maquette livre-detail-desktop.html, livre-detail-tablette.html, livre-detail-mobile.html
+
+#### 3. Analyse du résultat
+
+La fiche est spécifiée. Les choix ci-dessous seront vérifiés lors de l’intégration.
+
+| Élément observé                                                                      | Décision                                                                                                                                           | Justification                                                                        |
+| ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Les trois maquettes décrivent le Livre I et illustrent trois groupes de personnages. | Construire le même écran pour les six livres et calculer les titres, les groupes et les compteurs à partir du livre sélectionné et de ses données. | Les chiffres des maquettes illustrent la mise en page.                               |
+| Le lien de retour figure dans les maquettes tablette et ordinateur.                  | Garder le lien « Tous les livres » à droite à partir de 768 px et le placer sous le bandeau sur mobile.                                            | Le cahier des charges prévoit un retour vers le catalogue.                           |
+| Les maquettes montrent des portraits ronds et des cartes à double cadre.             | Adapter le rendu de `PersonnagePortrait` et réutiliser `CarteReplique`.                                                                            | Les composants existants gèrent déjà les portraits indisponibles et le texte long.   |
+| Le catalogue lie les cartes à des URL numériques.                                    | Faire correspondre la route dynamique au catalogue et réserver une entrée de cache à chaque numéro de livre.                                       | Les liens existants mènent à la fiche du bon livre, y compris après un accès direct. |
+
+#### 4. Vérification
+
+- [ ] Ouvrir les six fiches depuis le catalogue puis par URL directe. Vérifier le retour vers `/livre`, ainsi que les adresses invalides `/livre/0`, `/livre/7` et `/livre/abc`.
+- [ ] Comparer les répliques et les compteurs aux réponses de l’API pour au moins deux livres. Vérifier les noms accentués, une apostrophe, un personnage non renseigné, un épisode manquant et un portrait indisponible.
+- [ ] Comparer la fiche aux trois maquettes à 320, 768 et 1 280 px. Contrôler les ruptures à 767/768 et 1 023/1 024 px, l’absence de débordement jusqu’à 1 920 px et la lisibilité à 200 % de zoom.
+- [ ] Simuler le chargement, une liste vide, une erreur HTTP, un `status: 0` et un JSON invalide. Vérifier la reprise et la séparation des données en cache entre deux livres.
+- [ ] Tester le parcours clavier de la carte au retour, le focus et le dépliage des citations longues. Vérifier le titre et la description de la fiche, puis exécuter `npm run lint` et `npm run build`.
+
+### 8 — Page d’accueil (V1)
+
+#### 1. Spécification
+
+**Objectif.** Transformer `/` en page d’accueil des Répliques de la Table Ronde. Dans l’ordre de lecture, la page présente le bandeau illustré et la « Réplique du moment », un aperçu des personnages, les « Extraits de la semaine » et les six livres. Les boutons « Par personnage » et « Par livre » rejoignent les sections correspondantes. Les cartes ouvrent les fiches existantes sous `/personnage/[nom]` et `/livre/[numero]`.
+
+**Comportement responsive**
+
+| Format                           | Bandeau                                                                                            | Personnages et livres   | Extraits                                | Maquette                                          |
+| -------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------- | --------------------------------------- | ------------------------------------------------- |
+| Mobile, moins de 768 px          | Image en premier, titre et texte ensuite, boutons pleine largeur empilés, puis réplique du moment. | Deux cartes par ligne.  | Arthur et Karadoc, une carte par ligne. | [Maquette mobile](maquette/home-mobile.html)      |
+| Tablette, de 768 à 1 023 px      | Une colonne. Présentation et boutons avant l’image et le bloc de citation.                         | Trois cartes par ligne. | Trois extraits, une carte par ligne.    | [Maquette tablette](maquette/home-tablette.html)  |
+| Ordinateur, à partir de 1 024 px | Deux colonnes. Présentation et boutons à gauche, image encadrée puis citation à droite.            | Six cartes par ligne.   | Trois extraits côte à côte.             | [Maquette ordinateur](maquette/home-desktop.html) |
+
+**Composants et données**
+
+- Utiliser l’image du projet `public/header-home-kaamelott-replique.webp` dans le bandeau. La servir via `next/image` en préservant son ratio, avec des dimensions réservées et un cadrage adapté à la maquette. Prévoir un texte alternatif décrivant la Table Ronde.
+- Définir un fichier par composant dans `components/`. Prévoir `AccueilBandeau.tsx` pour le bandeau, `AccueilRepliqueDuMoment.tsx` pour la citation mise en avant, `AccueilPersonnages.tsx` pour l’aperçu, `AccueilExtraits.tsx` pour la sélection de citations et `AccueilLivres.tsx` pour la section des livres. Laisser `app/page.tsx` assembler les sections et définir les métadonnées de l’accueil.
+- Créer `lib/accueil.ts` comme point de modification des contenus éditoriaux. Ce fichier exporte une liste ordonnée de noms de personnages, une réplique mise en avant et un tableau typé d’extraits. Chaque extrait renseigne son texte, son personnage, son numéro de livre et son épisode lorsque la maquette le précise. Le rendu utilise l’ordre de ces listes.
+- Configurer les personnages dans l’ordre exact des maquettes : Arthur, Perceval, Karadoc, Léodagan, Bohort et Merlin. Utiliser `PersonnageList` et les cartes existantes. Retrouver les compteurs et les portraits d’après les noms de l’API sans substituer un autre personnage à celui sélectionné.
+- Configurer la réplique mise en avant sur « C’est pas faux. », Perceval, Livre I. Pour « Extraits de la semaine », reprendre les textes exacts de la maquette et les associer à Arthur, « Couteaux et fourchettes », Karadoc, « Le Pain », et Perceval, « Ambidextrie ». Les trois extraits sont présentés comme des extraits du Livre I dans les maquettes. La sélection mobile utilise les deux premiers.
+- Reprendre `PersonnagePortrait` pour les médaillons des extraits et `LivreList` pour le catalogue. Utiliser le layout et la charte du projet, un `h1`, un `h2` par section, des liens sémantiques et un focus visible. Garder les dispositions des listes en Flexbox avec Tailwind CSS v4.
+
+**Critères d’acceptation**
+
+- Le bandeau charge le WebP local. Les deux boutons ciblent la bonne section et les cartes de personnages et de livres ouvrent les fiches correspondantes.
+- Les six personnages apparaissent dans le même ordre sur les trois formats. La réplique mise en avant et les extraits correspondent aux maquettes en vigueur. Modifier une entrée de `lib/accueil.ts` suffit pour changer la sélection.
+- La disposition reste lisible de 320 à 1 920 px, sans défilement horizontal. Un portrait indisponible conserve son cadre et le lien reste utilisable.
+
+#### 2. Prompt
+
+Demande utilisée pour préparer cette entrée.
+
+> Maintenant Etape 6
+> écrit la sur le AI_LOG.md
+>
+> Il s'agit de la page d'accueil.
+> Reprend les maquette home-desktop, home-tablette, home-mobile.
+> Pour l'image du header, tu prendra l'image présente dans public qui s'appelle header-home-kaamelott-replique.webp
+> Chaque composant aura son fichier composant dans components
+>
+> Pour les personnages et les citations, on aura les mêmes que sur la maquette mais on va avoir un fichier dans lib qui nous permet de les sélectionner facilement.
+
+#### 3. Analyse du résultat
+
+Les maquettes et l’accueil actuel ont été relus. La vérification du rendu est prévue après l’intégration.
+
+| Élément observé                                                                                                                                   | Décision                                                                                                               | Justification                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| L’accueil actuel affiche les douze premiers personnages de l’index et la section des livres.                                                      | Passer une sélection ordonnée de six personnages au composant du listing et conserver la liste de livres réutilisable. | L’aperçu suit la maquette et les choix se modifient dans un seul fichier.    |
+| Le visuel des maquettes est distant. Le WebP demandé est présent dans `public/` sur le projet EPSI.                                               | Utiliser le WebP local pour l’image du bandeau sur les trois formats.                                                  | Le fichier choisi par le projet sert de source commune.                      |
+| La maquette mobile montre deux extraits, tandis que les deux autres en montrent trois.                                                            | Utiliser le même tableau de sélection avec des limites d’affichage adaptées à la largeur.                              | La série de cartes et son ordre suivent les trois maquettes.                 |
+| Le cahier des charges prévoit un bouton de tirage aléatoire. Les trois maquettes EPSI mises à jour présentent le bloc de citation sans ce bouton. | Retenir une citation éditoriale configurable pour cette étape.                                                         | La demande porte sur les mêmes citations que dans les maquettes actualisées. |
+
+#### 4. Vérification
+
+- [ ] Comparer la page aux trois maquettes à 320, 768 et 1 280 px. Contrôler les seuils à 767/768 et 1 023/1 024 px, l’ordre des éléments du bandeau, l’absence de débordement horizontal et la lisibilité à 200 % de zoom.
+- [ ] Vérifier que le bandeau affiche le fichier WebP local et que les deux boutons rejoignent leur section au clic et au clavier.
+- [ ] Comparer les personnages, l’ordre, la réplique du moment et les extraits aux maquettes. Modifier temporairement une entrée dans `lib/accueil.ts` et constater que l’accueil se met à jour.
+- [ ] Vérifier les liens vers une fiche personnage et une fiche livre, les compteurs et le visuel de remplacement d’un portrait indisponible. Exécuter `npm run lint` et `npm run build`.

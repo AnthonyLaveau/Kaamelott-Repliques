@@ -3,9 +3,10 @@ import { connection } from "next/server";
 import { livres } from "@/lib/livres";
 import { getTotauxLivres } from "@/lib/repliques";
 import LivreCard from "./LivreCard";
+import LivreCardAccueil from "./LivreCardAccueil";
 import ReessayerLivres from "./ReessayerLivres";
 
-function CartesLivres({ totaux }: { totaux?: Record<number, number> }) {
+function CartesLivres({ totaux, episodes }: { totaux?: Record<number, number>; episodes?: Readonly<Record<number, number>> }) {
   return (
     <ul role="list" className="flex flex-wrap gap-4 lg:gap-6">
       {livres.map((livre) => (
@@ -13,7 +14,11 @@ function CartesLivres({ totaux }: { totaux?: Record<number, number> }) {
           key={livre.numero}
           className="min-w-0 flex-[0_0_calc((100%-1rem)/2)] md:basis-[calc((100%-2rem)/3)] lg:basis-[calc((100%-7.5rem)/6)]"
         >
-          <LivreCard livre={livre} total={totaux?.[livre.numero]} />
+          {episodes ? (
+            <LivreCardAccueil livre={livre} episodes={episodes[livre.numero]} />
+          ) : (
+            <LivreCard livre={livre} total={totaux?.[livre.numero]} />
+          )}
         </li>
       ))}
     </ul>
@@ -38,7 +43,9 @@ async function CartesAvecTotaux() {
   return <CartesLivres totaux={totaux} />;
 }
 
-export default function LivreList() {
+export default function LivreList({ episodes }: { episodes?: Readonly<Record<number, number>> }) {
+  if (episodes) return <CartesLivres episodes={episodes} />;
+
   return (
     <Suspense fallback={
       <>
