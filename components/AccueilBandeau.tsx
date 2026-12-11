@@ -5,17 +5,8 @@ import IconeAccueil from "./IconeAccueil";
 
 export default function AccueilBandeau() {
   return (
-    <section aria-labelledby="titre-accueil" className="grid gap-6 border-b border-secondary pt-2 pb-8 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-4 lg:pt-6 lg:pb-12">
-      <div className="rounded-sm border-2 border-secondary bg-panel p-1 md:order-2 md:p-2 lg:col-start-2 lg:row-start-1">
-        <Image
-          src={tableRonde}
-          alt="La Table Ronde de Kaamelott éclairée à la bougie"
-          sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
-          preload
-          className="h-48 w-full rounded-sm border border-primary object-cover md:h-72"
-        />
-      </div>
-      <div className="space-y-4 md:order-1 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center">
+    <section aria-labelledby="titre-accueil" className="flex flex-col gap-6 border-b border-secondary pt-2 pb-8 lg:flex-row lg:gap-8 lg:pt-6 lg:pb-12">
+      <div className="space-y-4 md:order-1 lg:min-w-0 lg:flex-1 lg:self-center">
         <p className="text-xs font-semibold tracking-widest text-[#775A19] uppercase">Chroniques de Logres</p>
         <h1 id="titre-accueil" className="text-[2rem] leading-tight text-balance md:text-5xl">
           Les Répliques de la Table Ronde
@@ -35,8 +26,19 @@ export default function AccueilBandeau() {
           </a>
         </nav>
       </div>
-      <div id="citation-honneur" className="md:order-3 lg:col-start-2 lg:row-start-2">
-        <AccueilRepliqueDuMoment />
+      <div className="contents lg:order-2 lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-4">
+        <div className="rounded-sm border-2 border-secondary bg-panel p-1 order-first md:order-2 md:p-2 lg:order-none">
+          <Image
+            src={tableRonde}
+            alt="La Table Ronde de Kaamelott éclairée à la bougie"
+            sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+            preload
+            className="h-48 w-full rounded-sm border border-primary object-cover md:h-72"
+          />
+        </div>
+        <div id="citation-honneur" className="order-3 lg:order-none">
+          <AccueilRepliqueDuMoment />
+        </div>
       </div>
     </section>
   );

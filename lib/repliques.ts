@@ -40,7 +40,7 @@ function validerRepliques(data: unknown): Replique[] {
   });
 }
 
-export async function getTotauxLivres(): Promise<Record<number, number>> {
+export async function getToutesRepliques(): Promise<Replique[]> {
   "use cache";
   cacheLife("hours");
 
@@ -50,8 +50,15 @@ export async function getTotauxLivres(): Promise<Record<number, number>> {
   if (!response.ok) throw new Error("Impossible de charger les répliques.");
 
   const data: unknown = await response.json();
+  return validerRepliques(data);
+}
+
+export async function getTotauxLivres(): Promise<Record<number, number>> {
+  "use cache";
+  cacheLife("hours");
+
   const totaux = Object.fromEntries(livres.map(({ numero }) => [numero, 0]));
-  for (const { livre } of validerRepliques(data)) {
+  for (const { livre } of await getToutesRepliques()) {
     if (livre !== null) totaux[livre] += 1;
   }
   return totaux;

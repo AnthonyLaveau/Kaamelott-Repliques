@@ -1,16 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
-
-const links = [
-  { href: "/personnage", label: "Personnage" },
-  { href: "/livre", label: "Livre" },
-];
+import NavbarLiens from "./NavbarLiens";
+import NavbarLiensActifs from "./NavbarLiensActifs";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const fermer = () => setOpen(false);
   const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -39,7 +36,7 @@ export default function Navbar() {
     >
       <Link
         href="/"
-        onClick={() => setOpen(false)}
+        onClick={fermer}
         className="flex min-w-0 items-center gap-2 font-headline text-xl text-primary md:text-2xl"
       >
         <span
@@ -67,17 +64,9 @@ export default function Navbar() {
         Menu
       </button>
       <ul id="menu" className="nav-links" data-open={open}>
-        {links.map(({ href, label }) => (
-          <li key={href}>
-            <Link
-              href={href}
-              onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center px-3 hover:underline"
-            >
-              {label}
-            </Link>
-          </li>
-        ))}
+        <Suspense fallback={<NavbarLiens fermer={fermer} />}>
+          <NavbarLiensActifs fermer={fermer} />
+        </Suspense>
       </ul>
     </nav>
   );

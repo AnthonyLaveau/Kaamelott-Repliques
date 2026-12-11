@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import PersonnageCartes from "./PersonnageCartes";
 import { personnagesAccueil } from "@/lib/accueil";
 import PersonnageList from "./PersonnageList";
 
@@ -11,10 +12,9 @@ export default function AccueilPersonnages() {
         <p className="text-sm text-muted md:hidden">Touchez un portrait pour retrouver ses répliques cultes.</p>
         <p className="hidden text-muted md:block">Choisissez un chevalier ou un notable pour explorer toutes ses répliques cultes.</p>
       </header>
-      <Suspense fallback={<p role="status">Chargement des personnages…</p>}>
-        <PersonnageList selection={personnagesAccueil} apercu />
+      <Suspense fallback={<PersonnageCartes apercu attenteCompteur personnages={personnagesAccueil.map((nom) => ({ nom }))} />}>
+        <PersonnageList selection={personnagesAccueil} />
       </Suspense>
     </section>
   );
 }
-
