@@ -1,34 +1,31 @@
-import Link from "next/link";
+import { compteur } from "@/lib/compteur";
 import type { Livre } from "@/lib/livres";
+import IconeAccueil from "./IconeAccueil";
+import LienAnticipe from "./LienAnticipe";
 
 export default function LivreCard({
   livre,
   total,
+  unite,
 }: {
   livre: Livre;
   total?: number;
+  unite: "épisode" | "réplique";
 }) {
-  const { numero, romain, titre } = livre;
+  const libelle = total === undefined ? "—" : compteur(total, unite);
 
   return (
-    <Link
-      href={`/livre/${numero}`}
-      aria-label={titre}
-      className="flex h-full flex-col rounded-sm border-2 border-secondary bg-panel p-1 transition-colors hover:border-primary focus-visible:border-primary motion-reduce:transition-none lg:p-2"
+    <LienAnticipe
+      href={`/livre/${livre.numero}`}
+      aria-label={unite === "réplique" ? livre.titre : undefined}
+      className="flex h-full flex-col items-center justify-center gap-1 rounded-sm border border-secondary bg-panel p-4 text-center motion-safe:transition-colors hover:border-primary focus-visible:border-primary"
     >
-      <div className="flex flex-1 flex-col items-center justify-between gap-2 rounded-sm border border-primary bg-background px-2 py-4 text-center lg:gap-4">
-        <span
-          aria-hidden="true"
-          className="flex size-12 items-center justify-center rounded-full border-2 border-secondary bg-panel font-headline text-lg text-primary lg:size-14 lg:text-2xl"
-        >
-          {romain}
-        </span>
-        <h3 className="text-lg">{titre}</h3>
-        <p className="w-full border-t border-secondary pt-1 text-xs font-semibold text-primary tabular-nums">
-          {total === undefined ? "—" : `${total} ${total === 1 ? "réplique" : "répliques"}`}
-        </p>
-      </div>
-    </Link>
+      <IconeAccueil nom="livre" className="size-6 text-primary" />
+      <h3 className="text-lg">{livre.titre}</h3>
+      {(total !== undefined || unite === "réplique") && (
+        <p className="text-sm text-muted">{libelle}</p>
+      )}
+    </LienAnticipe>
   );
 }
 

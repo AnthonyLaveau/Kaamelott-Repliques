@@ -1,9 +1,34 @@
 "use client";
 
 import Link from "next/link";
+import { useSelectedLayoutSegment } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
-import NavbarLiens from "./NavbarLiens";
-import NavbarLiensActifs from "./NavbarLiensActifs";
+import LienAnticipe from "./LienAnticipe";
+
+const liens = [
+  { segment: "personnage", label: "Personnage" },
+  { segment: "livre", label: "Livre" },
+];
+
+function afficherLiens(section: string | null, fermer: () => void) {
+  return liens.map(({ segment, label }) => (
+    <li key={segment}>
+      <LienAnticipe
+        href={`/${segment}`}
+        aria-current={section === segment ? "location" : undefined}
+        onClick={fermer}
+        className="flex min-h-11 items-center px-3 underline-offset-4 hover:underline aria-[current=location]:text-primary aria-[current=location]:underline aria-[current=location]:decoration-secondary aria-[current=location]:decoration-2"
+      >
+        {label}
+      </LienAnticipe>
+    </li>
+  ));
+}
+
+function LiensActifs({ fermer }: { fermer: () => void }) {
+  const section = useSelectedLayoutSegment();
+  return afficherLiens(section, fermer);
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -64,8 +89,8 @@ export default function Navbar() {
         Menu
       </button>
       <ul id="menu" className="nav-links" data-open={open}>
-        <Suspense fallback={<NavbarLiens fermer={fermer} />}>
-          <NavbarLiensActifs fermer={fermer} />
+        <Suspense fallback={afficherLiens(null, fermer)}>
+          <LiensActifs fermer={fermer} />
         </Suspense>
       </ul>
     </nav>

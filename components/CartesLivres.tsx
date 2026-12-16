@@ -1,8 +1,10 @@
 import { livres } from "@/lib/livres";
 import LivreCard from "./LivreCard";
-import LivreCardAccueil from "./LivreCardAccueil";
 
 export default function CartesLivres({ totaux, episodes }: { totaux?: Record<number, number>; episodes?: Readonly<Record<number, number>> }) {
+  const compteurs = episodes ?? totaux;
+  const unite = episodes ? "épisode" : "réplique";
+
   return (
     <ul role="list" className="flex flex-wrap gap-4 lg:gap-6">
       {livres.map((livre) => (
@@ -10,11 +12,7 @@ export default function CartesLivres({ totaux, episodes }: { totaux?: Record<num
           key={livre.numero}
           className="min-w-0 flex-[0_0_calc((100%-1rem)/2)] md:basis-[calc((100%-2rem)/3)] lg:basis-[calc((100%-7.5rem)/6)]"
         >
-          {episodes ? (
-            <LivreCardAccueil livre={livre} episodes={episodes[livre.numero]} />
-          ) : (
-            <LivreCard livre={livre} total={totaux?.[livre.numero]} />
-          )}
+          <LivreCard livre={livre} total={compteurs?.[livre.numero]} unite={unite} />
         </li>
       ))}
     </ul>

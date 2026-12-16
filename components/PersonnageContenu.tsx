@@ -10,8 +10,8 @@ export default async function PersonnageContenu({ nom, searchParams }: {
   nom: string;
   searchParams: PageProps<"/personnage/[nom]">["searchParams"];
 }) {
-  const page = lirePage((await searchParams).page);
-  const liste = await listePersonnage(nom);
+  const [params, liste] = await Promise.all([searchParams, listePersonnage(nom)]);
+  const page = lirePage(params.page);
   if (!liste) notFound();
   const { repliques, nombreLivres } = liste;
   const lot = lotRepliques(repliques, page);

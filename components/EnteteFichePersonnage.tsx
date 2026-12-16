@@ -1,5 +1,5 @@
 import PersonnagePortrait from "./PersonnagePortrait";
-import RetourPersonnages from "./RetourPersonnages";
+import RetourCatalogue from "./RetourCatalogue";
 
 export default function EnteteFichePersonnage({ nom, compteurs }: { nom: string; compteurs?: string }) {
   return (
@@ -18,7 +18,7 @@ export default function EnteteFichePersonnage({ nom, compteurs }: { nom: string;
           {compteurs && <p className="mt-2 text-sm text-muted">{compteurs}</p>}
         </div>
       </div>
-      <RetourPersonnages />
+      <RetourCatalogue catalogue="personnage" />
     </header>
   );
 }

@@ -9,11 +9,11 @@ export const metadata: Metadata = {
 
 export default function PersonnagesPage({ searchParams }: PageProps<"/personnage">) {
   return (
-    <>
+    <div className="min-h-dvh">
       <h1 className="mb-6 text-3xl">Les personnages</h1>
       <Suspense>
         <PersonnagesContenu searchParams={searchParams} />
       </Suspense>
-    </>
+    </div>
   );
 }

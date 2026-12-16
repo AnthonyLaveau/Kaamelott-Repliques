@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PiedDePage from "@/components/PiedDePage";
+import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
 
@@ -16,13 +16,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#contenu">
           Aller au contenu
         </a>
-        <header id="haut-de-page" tabIndex={-1} className="border-b border-secondary">
+        <header
+          id="haut-de-page"
+          tabIndex={-1}
+          className="border-b border-secondary"
+        >
           <Navbar />
         </header>
         <main id="contenu" tabIndex={-1} className="site-width flex-1 py-6">
           {children}
         </main>
-        <PiedDePage />
+        <Footer />
       </body>
     </html>
   );
