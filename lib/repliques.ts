@@ -76,7 +76,11 @@ export async function getRepliquesPersonnage(nom: string): Promise<Replique[] | 
   if (!response.ok) throw new Error("Impossible de charger les répliques.");
 
   const data: unknown = await response.json();
-  if (estObjet(data) && data.status === 0 && data.code === 404) return null;
+  if (estObjet(data) && data.status === 0) {
+    if (data.code === 404 || (data.code === 400 && data.error === "Unknown character.")) {
+      return null;
+    }
+  }
   return validerRepliques(data);
 }
 

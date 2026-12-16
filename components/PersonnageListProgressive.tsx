@@ -10,7 +10,7 @@ export default function PersonnageListProgressive({ initial }: { initial: Lot<Pe
 
   return (
     <>
-      <div ref={liste}><PersonnageCartes personnages={elements} /></div>
+      <div ref={liste}><PersonnageCartes personnages={elements} prioriserPremier /></div>
       <SuiteListe {...suite} />
     </>
   );

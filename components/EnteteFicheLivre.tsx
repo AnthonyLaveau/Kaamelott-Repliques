@@ -1,4 +1,4 @@
-import RetourLivres from "./RetourLivres";
+import RetourCatalogue from "./RetourCatalogue";
 
 export default function EnteteFicheLivre({ titre, compteurs }: { titre: string; compteurs?: string }) {
   return (
@@ -8,7 +8,7 @@ export default function EnteteFicheLivre({ titre, compteurs }: { titre: string; 
         <p className="text-pretty lg:text-lg">Retrouvez les répliques de ce livre, regroupées par personnage.</p>
         {compteurs && <p className="text-xs font-semibold text-muted tabular-nums">{compteurs}</p>}
       </div>
-      <RetourLivres />
+      <RetourCatalogue catalogue="livre" />
     </header>
   );
 }

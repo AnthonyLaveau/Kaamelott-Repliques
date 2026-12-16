@@ -10,8 +10,8 @@ export default async function LivreContenu({ livre, searchParams }: {
   livre: Livre;
   searchParams: PageProps<"/livre/[numero]">["searchParams"];
 }) {
-  const page = lirePage((await searchParams).page);
-  const { repliques, nombrePersonnages } = await listeLivre(livre.numero);
+  const [params, { repliques, nombrePersonnages }] = await Promise.all([searchParams, listeLivre(livre.numero)]);
+  const page = lirePage(params.page);
   const lot = lotRepliques(repliques, page);
 
   return (
