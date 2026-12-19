@@ -69,6 +69,10 @@ Les chemins ci-dessous sont relatifs à la base `https://kaamelott.chaudie.re/ap
 | `GET /all/livre/:livre`           | Charger les répliques du livre sélectionné. Le numéro va de 1 à 6.                         | [Livre](https://github.com/sin0light/api-kaamelott#livre)                                       |
 | `GET /personnage/:personnage/pic` | Afficher les portraits sur l’accueil, le listing et les fiches.                            | [Portrait des personnages](https://github.com/sin0light/api-kaamelott#portrait-des-personnages) |
 
+### Conditions d’utilisation et quotas
+
+L’API est publique et accessible sans clé. La documentation du fournisseur ne précise ni quota de requêtes ni conditions d’utilisation détaillées pour le service hébergé. Le projet met en cache les réponses des endpoints de citations côté serveur pour limiter les appels à l’API. [Documentation officielle de l’API Kaamelott](https://github.com/sin0light/api-kaamelott#introduction)
+
 ## Responsive
 
 La mise en page de base cible les petits écrans. Les seuils de Tailwind `md` et `lg` changent la disposition quand la largeur permet de placer davantage de contenu côte à côte.
@@ -88,6 +92,28 @@ Page d’accueil de la version compilée, capturée dans Chrome.
 | ![Accueil mobile avec menu burger et image avant le titre](docs/captures/accueil-mobile.png) | ![Accueil tablette avec le titre et les boutons au-dessus de l’image](docs/captures/accueil-tablette.png) | ![Accueil ordinateur avec navigation visible et bandeau à deux colonnes](docs/captures/accueil-desktop.png) |
 
 ## Vérifications et audits
+
+### Essais manuels
+
+L’auteur du projet a testé les différentes pages en local et sur le déploiement Vercel. Sur ordinateur portable, les essais ont été réalisés dans Chrome en redimensionnant la fenêtre et en utilisant le mode responsive des outils de développement pour les formats mobile et tablette. Un iPhone 13 a servi aux essais sur téléphone réel.
+
+### Audit du 19 décembre 2026
+
+`npm run lint` et `npm run build` ont réussi. Les cinq écrans ont été contrôlés dans Chrome entre 320 et 1 920 px, avec des essais de part et d’autre des seuils de 768 et 1 024 px. Aucun défilement horizontal n’a été observé aux largeurs testées. Le menu s’ouvre avec `Entrée` et se ferme avec `Échap` en restituant le focus au bouton. En émulation tactile, le parcours est allé de l’accueil à la fiche du Livre I, puis est revenu au catalogue. Le défilement a chargé les 25 cartes de personnages après les 30 premières.
+
+| Page | Lighthouse mobile · Performance | Accessibilité | Bonnes pratiques | SEO | EcoIndex initial |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `/` | 98 | 100 | 100 | 100 | 80 · A |
+| `/personnage` | 99 | 100 | 100 | 100 | 72 · B |
+| `/livre` | 96 | 100 | 100 | 100 | 89 · A |
+| `/personnage/Perceval` | 94 | 100 | 100 | 91 | 77 · B |
+| `/livre/1` | 92 | 100 | 100 | 91 | 78 · B |
+
+Mesures réalisées localement avec l’API réelle, après `npm run build` et `npm run start`. Les scores Lighthouse 13.9.1 sont sur 100. L’EcoIndex est estimé au chargement initial, avant défilement, à partir du nombre d’éléments du DOM, des requêtes HTTP et du poids transféré. [Calculateur EcoIndex](https://github.com/cnumr/ecoindex_js)
+
+Lighthouse signale la méta-description sur les deux fiches. Le contrôle du HTML a montré qu’elle est envoyée dans le `body` lors de la réponse à Chrome et dans le `head` pour le robot testé.
+
+### Contrôles et mesures du 16 décembre 2026
 
 Le 16 décembre 2026, la version compilée en local a été contrôlée dans Chrome aux largeurs de 320, 375, 640, 767, 768, 1 023, 1 024, 1 280 et 1 920 px. Aucun défilement horizontal n’a été observé sur les cinq pages testées, y compris au zoom de 200 %. Le menu a été testé au clavier avec `Tab`, `Entrée` et `Échap`, ainsi qu’en émulation tactile.
 
