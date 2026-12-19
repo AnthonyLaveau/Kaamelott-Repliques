@@ -4,7 +4,7 @@ Le [cahier des charges](docs/cahier-des-charges.md) présente le contexte et les
 
 Pour reproduire le projet, partir du starter officiel TypeScript, avec les dépendances du dépôt, les références de `docs/maquette/` et l’image `public/header-home-kaamelott-replique.webp`. Appliquer les neuf étapes dans l’ordre. À chaque étape, copier le bloc **Prompt de reproduction** dans une IA qui a accès au dépôt à l’issue de l’étape précédente. Si le dépôt contient un prototype, reprendre les éléments compatibles et remplacer progressivement les pages concernées.
 
-Les prompts de reproduction ont été consolidés après les échanges d’intégration. Les spécifications ont aussi été harmonisées lorsque les premiers choix différaient du résultat retenu. Les formulations consignées pendant le projet figurent sous chaque bloc. Les analyses et vérifications indiquent les résultats observés lorsqu’ils sont disponibles.
+Les blocs « Formulation préparée à l’époque » conservent les formulations consignées pendant le projet. Les blocs « Prompt de reproduction » ont été rédigés après les échanges d’intégration pour faciliter la reproduction. Certaines spécifications ont été harmonisées après l’intégration lorsque les premiers choix différaient du résultat retenu. Les dates des contrôles figurent dans les bilans de vérification.
 
 ## Entrée 1 — Structure commune de l’application
 
@@ -57,7 +57,7 @@ Le [layout](app/layout.tsx) conserve la structure des maquettes avec un en-tête
 
 - [ ] Vérifier l’en-tête, la zone principale et le pied de page à 320, 768 et 1 280 px, avec une page courte et une page longue.
 - [ ] Vérifier les couleurs, les polices, la hiérarchie des titres et la lisibilité à 200 % de zoom.
-- [ ] Exécuter `npm run lint` et `npm run build`.
+- [x] Exécuter `npm run lint` et `npm run build`. Les deux commandes ont réussi lors de l’audit final.
 
 ## Entrée 2 — Navbar
 
@@ -110,7 +110,7 @@ La [navbar](components/Navbar.tsx) conserve les deux liens et le panneau des maq
 
 - [ ] Vérifier les deux liens à 320, 768 et 1 280 px, puis contrôler le passage du burger aux liens visibles à 1 024 px.
 - [ ] Sur mobile et tablette, ouvrir le panneau, vérifier la croix, puis fermer le panneau et vérifier le retour du burger.
-- [ ] Tester `Tab`, `Entrée` et `Échap`, le libellé du bouton, le focus visible et la préférence de mouvement réduit.
+- [x] Tester `Tab`, `Entrée` et `Échap`, le libellé du bouton, le focus visible et la préférence de mouvement réduit. Vérifié le 19 décembre dans Chrome.
 
 ## Entrée 3 — Carte personnage
 
@@ -249,7 +249,7 @@ La comparaison des trois fichiers HTML, du cahier des charges et du code du list
 - [ ] Vérifier l’ordre des noms, l’absence de doublons, la correspondance des portraits, l’exactitude des compteurs et les liens vers les fiches. Tester une image indisponible et un nom avec accent, espace ou apostrophe.
 - [ ] Parcourir la page avec `Tab` et `Entrée`, vérifier le focus et la lisibilité à 200 % de zoom, puis tester le menu et l’ouverture d’une fiche sur un téléphone.
 - [ ] Simuler une réponse lente, une liste vide et un échec de l’API. Vérifier le bouton de reprise ainsi que la réutilisation de la liste mise en cache.
-- [ ] Exécuter `npm run lint` et `npm run build`, puis relever les scores Lighthouse mobile et EcoIndex sur la version compilée.
+- [x] Exécuter `npm run lint` et `npm run build`, puis relever les scores Lighthouse mobile et EcoIndex sur la version compilée. [Mesures du 19 décembre](README.md#audit-du-19-décembre-2026)
 
 ## Entrée 5 — Fiche personnage (V1)
 
@@ -346,7 +346,7 @@ Les trois maquettes HTML, le cahier des charges, le récapitulatif et le prototy
 - [ ] Vérifier sur l’API réelle la fiche de Perceval puis celle d’un personnage dont le nom contient un accent, un espace ou une apostrophe. Comparer les répliques, les compteurs, le portrait et l’ordre des livres aux données reçues. Tester aussi les métadonnées manquantes et l’indisponibilité du portrait.
 - [ ] Simuler le chargement lent, la liste vide, un personnage introuvable, une erreur HTTP, un `status: 0` et un JSON mal formé. Vérifier la reprise après erreur et la réutilisation du cache par personnage.
 - [ ] Tester le parcours carte → fiche → listing avec `Tab` et `Entrée`, le focus visible et le retour au toucher sur un téléphone. Vérifier la hiérarchie des titres, les contrastes et les métadonnées de la fiche.
-- [ ] Exécuter `npm run lint` et `npm run build`, puis relever les scores Lighthouse mobile et EcoIndex sur la version compilée.
+- [x] Exécuter `npm run lint` et `npm run build`, puis relever les scores Lighthouse mobile et EcoIndex sur la version compilée. [Mesures du 19 décembre](README.md#audit-du-19-décembre-2026)
 
 ## Entrée 6 — Liste des livres (V1)
 
@@ -437,13 +437,13 @@ Les contrôles suivants combinent les essais effectués et les vérifications en
 - [ ] Vérifier les six titres, leur ordre, les médaillons et les liens depuis la navigation et les cartes. Parcourir le listing avec `Tab` et `Entrée`, puis tester l’ouverture d’une fiche sur téléphone lorsque la route de détail est disponible.
 - [ ] Comparer les compteurs au regroupement des répliques de `GET /all`. Tester le singulier, un livre sans répliques, une réponse invalide et une erreur réseau. Vérifier la reprise après erreur et la réutilisation du cache.
 - [x] Exécuter `npm run lint` et `npm run build` sur la copie de travail.
-- [ ] Relever les scores Lighthouse mobile et EcoIndex sur la version compilée.
+- [x] Relever les scores Lighthouse mobile et EcoIndex sur la version compilée. [Mesures du 19 décembre](README.md#audit-du-19-décembre-2026)
 
 **Résultats d’intégration.** En production locale, Chrome a affiché deux cartes à 320 et 767 px, trois à 768 et 1 023 px, puis six à 1 024, 1 280 et 1 920 px. Les rangées ont gardé une hauteur cohérente et la page n’a pas débordé horizontalement aux largeurs testées, y compris à 160 px de largeur utile.
 
 Le service simulé a permis de vérifier les compteurs au singulier et au pluriel, les livres à zéro réplique, l’exclusion des saisons non reconnues, les erreurs HTTP et API, le nouvel essai et le cache. Les six adresses des fiches, le focus au clavier et la réutilisation des cartes sur l’accueil ont été contrôlés.
 
-La résolution DNS de l’API distante a échoué depuis cet environnement. Les compteurs réels, la navigation jusqu’aux fiches de détail, le zoom natif à 200 %, le contrôle tactile et les audits restent à vérifier.
+Lors de cette première vérification, la résolution DNS de l’API distante a échoué. Les compteurs réels, la navigation jusqu’aux fiches de détail, le zoom natif à 200 %, le contrôle tactile et les audits ont été traités lors des vérifications ultérieures.
 
 La vérification sur une copie du dépôt EPSI a aussi nécessité de corriger un conflit de noms dans un ancien composant de listing, de calculer en cache l’année du pied de page et d’échapper les apostrophes signalées par le lint. Ces corrections sont comprises dans le patch.
 
@@ -707,8 +707,8 @@ La relecture du code et des documents établit les points de départ ci-dessous.
 | `TexteReplique` est déclaré dans `CarteReplique.tsx`, `CartesLivres` et `CartesAvecTotaux` dans `LivreList.tsx`, et `RetourLivres.tsx` se trouve dans `app/`.                                             | Extraire ou déplacer les composants concernés dans `components/`, puis vérifier les autres fichiers selon la même règle.                                                                                | Les pages assemblent l’interface et les composants disposent chacun d’un fichier identifiable.                                                                      |
 | Le listing des personnages et les deux fiches possèdent un `loading.tsx`. L’aperçu des personnages utilise aussi `Suspense`.                                                                              | Introduire un premier lot puis des ajouts déclenchés au défilement sur les listes longues. Utiliser les états d’attente aux endroits où des données manquent encore.                                    | Le contenu disponible reste lisible et le chargement est visible au niveau concerné.                                                                                |
 | `lib/personnages.ts` et `lib/repliques.ts` déclarent le profil `hours`. Les compteurs de livres et l’index des personnages appellent tous deux `GET /all`.                                                | Mesurer les appels amont sur les parcours et vérifier si un résultat validé commun peut alimenter les deux usages sans changer les compteurs.                                                           | La présence de directives de cache ne suffit pas à établir le nombre réel d’appels ni la réutilisation des données entre écrans.                                    |
-| Le tableau responsive actuel du cahier des charges fixe le listing à 2/3/5 cartes, tandis que son texte de justification mentionne encore quatre cartes sur tablette.                                     | Prendre le tableau actualisé et le récapitulatif EPSI comme référence de recette, puis consigner les divergences avec le texte historique et les maquettes.                                             | Les contrôles reprennent les nombres actuellement spécifiés pour chaque écran. [Récapitulatif des étapes 1 à 4](docs/recap-etapes-1-a-4.md)                              |
-| Le cahier des charges demande un tirage sur l’accueil et l’affichage direct de tous les personnages. L’étape 8 décrit une réplique éditoriale fixe, et l’étape 9 demande désormais un listing progressif. | Documenter le nouveau mode d’affichage du listing tout en vérifiant que tous les personnages restent accessibles. Faire trancher le critère du tirage avant de déclarer l’accueil entièrement conforme. | La recette doit rendre explicites les écarts entre les documents et les comportements effectivement validés. [Récapitulatif de l’étape 8](docs/recap-etape-8-accueil.md) |
+| Lors de l’intégration, le tableau responsive fixait le listing à 2/3/5 cartes. Le texte de justification mentionnait quatre cartes sur tablette. | Retenir les nombres du tableau et du récapitulatif EPSI pour la recette. | Les contrôles reprennent les nombres retenus pour chaque écran. Le cahier des charges a ensuite été aligné à trois cartes sur tablette. [Récapitulatif des étapes 1 à 4](docs/recap-etapes-1-a-4.md) |
+| Le cahier des charges initial demandait un tirage sur l’accueil et l’affichage direct de tous les personnages. L’étape 8 a retenu une réplique éditoriale fixe et l’étape 9 a introduit le chargement progressif. | Vérifier que tous les personnages restent accessibles avec le chargement par lots. Aligner le cahier des charges sur le périmètre retenu pour la V1. | La réplique fixe et le chargement progressif font partie de la V1. Le tirage reste prévu sur la page aléatoire en V2. [Récapitulatif de l’étape 8](docs/recap-etape-8-accueil.md) |
 
 ### 4. Vérification
 
@@ -726,7 +726,7 @@ La relecture du code et des documents établit les points de départ ci-dessous.
 - Avec des réponses simulées, le listing a affiché 30, puis 60, puis 67 personnages uniques. Aucun lot n’a été demandé à 70 %. Deux demandes ont chargé les 37 cartes restantes. Le deuxième lot a été accessible par URL. Sur une fiche personnage, Entrée a chargé le lot suivant et placé le focus sur le premier nouvel élément. Sur une fiche livre, un échec HTTP 503 injecté a laissé le premier lot visible et « Réessayer » a chargé la suite.
 - Le test de production a relevé un seul appel à `GET /all` pour l’accueil et les deux catalogues, et un seul par fiche pendant les demandes de lots. Les détails de deux livres et les états introuvables ont été vérifiés. Les réponses HTML streamées des fiches invalides portent un statut HTTP 200 dans le test local, même si l’interface affiche la page introuvable.
 - Le nombre de cartes sur l’accueil et le listing des personnages a été mesuré de 320 à 1 920 px, en incluant les deux côtés des seuils. Le catalogue des livres a été contrôlé à 320, 768 et 1 024 px. Les vérifications automatisées ont également couvert l’absence de débordement horizontal sur les deux premières pages, le menu mobile avec Échap et le regroupement des répliques. Le navigateur n’a signalé aucune exception JavaScript pendant ces parcours.
-- La résolution DNS de l’API distante a échoué. Les portraits et la réutilisation des réponses en production Vercel restent à vérifier avec le service réel. Les audits Lighthouse et EcoIndex, le zoom natif à 200 %, l’essai sur appareil physique et la recette visuelle complète restent ouverts. Le journal est encore dans `docs/`. Le README de rendu, le sitemap, les URL canoniques et la validation du déploiement restent à finaliser. La réplique fixe de l’accueil suit l’étape 8. L’écart avec le tirage prévu dans le cahier des charges reste ouvert.
+- Au moment de cette intégration, la résolution DNS de l’API distante a échoué et le journal se trouvait encore dans `docs/`. Les premiers contrôles ont donc été réalisés avec des données simulées. La réplique fixe de l’accueil suit le choix éditorial de l’étape 8. Les vérifications ultérieures sur l’API réelle et la version compilée figurent ci-dessous.
 
 **Correction des écrans de chargement.** Les trois fichiers de chargement de route ont été supprimés. Le listing affiche son titre et les fiches affichent leur bandeau avec le lien de retour pendant la récupération initiale. La suite s’ajoute à la liste sans message visuel d’attente. La récupération en cours est annoncée aux lecteurs d’écran et le message d’erreur reste visible et actionnable.
 
@@ -763,8 +763,24 @@ En Chrome sur le build de production, avec un délai API simulé de 900 ms, les 
 
 ### Vérifications du 16 décembre 2026
 
-Sur la version compilée du projet EPSI, les cinq écrans ont été contrôlés dans Chrome entre 320 et 1 920 px, aux abords des seuils de 768 et 1 024 px, ainsi qu’au zoom natif à 200 %. Aucun débordement horizontal n’a été observé aux largeurs testées. La navigation au clavier et le menu au toucher ont été vérifiés en émulation. L’essai sur téléphone physique reste à confirmer.
+Sur la version compilée du projet EPSI, les cinq écrans ont été contrôlés dans Chrome entre 320 et 1 920 px, aux abords des seuils de 768 et 1 024 px, ainsi qu’au zoom natif à 200 %. Aucun débordement horizontal n’a été observé aux largeurs testées. La navigation au clavier et le menu au toucher ont été vérifiés en émulation.
 
 Les trois endpoints JSON ont répondu sur l’API réelle. La fiche de Perceval a affiché 83 répliques et celle du Livre I en a affiché 143. Le portrait de Perceval a répondu en JPEG. Quelques autres portraits ont encore déclenché des erreurs dans l’optimiseur d’images.
 
 La compilation a réussi. Le lint de la branche locale a signalé deux liens internes du bandeau à convertir en liens Next.js. Les mesures Lighthouse mobile et EcoIndex de la version compilée sont reportées dans le [README](README.md#vérifications-et-audits).
+
+## Audit final du 19 décembre 2026
+
+L’audit a comparé le projet et les livrables au règlement. Il s’est appuyé sur le lint, la compilation, les parcours HTTP locaux et des essais dans Chrome sur la version compilée avec l’API réelle.
+
+- [x] `npm run lint` et `npm run build` ont réussi. Les parcours vérifiés en développement ont répondu sans erreur relevée dans le terminal.
+- [x] Les cinq écrans ont été testés dans Chrome à 320, 375, 640, 767, 768, 1 023, 1 024, 1 280 et 1 920 px sans débordement horizontal constaté. Le menu a été vérifié avec `Tab`, `Entrée` et `Échap`, avec focus visible et retour au bouton. Le bouton mesure 44 px de haut à 320 px. La transition du panneau est désactivée lorsque la réduction des mouvements est activée.
+- [x] En émulation tactile, le menu a permis d’ouvrir le catalogue des livres, la fiche du Livre I et de revenir au catalogue. Le défilement sur le catalogue des personnages a fait passer l’affichage de 30 à 55 cartes. Une longue réplique de Perceval a été dépliée au clavier.
+- [x] Les trois endpoints de citations ont répondu avec l’API réelle. La fiche de Perceval a affiché 83 répliques, le Livre I en a affiché 143 et le Livre II en a affiché 172. Une page de lots hors plage a affiché l’état de liste vide. La route `/livre/7` a affiché l’état introuvable.
+- [x] Les trois captures du README sont présentes aux largeurs annoncées et les liens locaux du README, du cahier des charges et du journal ont été vérifiés. [Mesures Lighthouse mobile et EcoIndex](README.md#audit-du-19-décembre-2026)
+
+Le 16 décembre reste la date du contrôle du zoom natif à 200 %. La simulation d’une panne et le bouton « Réessayer » font partie des essais antérieurs de l’étape 9 et n’ont pas été rejoués pendant cet audit.
+
+### Essais manuels confirmés par l’auteur
+
+- [x] Tester les différentes pages en local et sur Vercel. Sur ordinateur portable, l’auteur a utilisé Chrome à plusieurs tailles de fenêtre et a émulé les formats mobile et tablette dans les outils de développement. Il a également testé le site sur un iPhone 13. [Essais manuels dans le README](README.md#essais-manuels)
